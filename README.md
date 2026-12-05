@@ -4,14 +4,15 @@
 
 Public reproducible research grounded in Ubuntu. Publish positive, negative and inconclusive results using synthetic data and pinned implementations.
 
-Planned public home: <https://lab.bundu.org> (deployment pending).
+Public home: <https://lab.bundu.org>. Results are machine-readable JSON under `results/`, validated against `schemas/experiment-result.v1.schema.json`.
 
 ## Experiments
 
-- BL-001: [GSP offline convergence and restart](https://github.com/siafuDB/siafudb-gsp/pull/11).
-- BL-002: real two-browser synchronisation.
-- BL-003: Cell portability.
-- BL-004: post-quantum protection.
-- BL-009: [Mzizi language comparison](https://github.com/mzizi-dev/mzizi/issues/195).
+Every experiment has a tracking issue; results are published whatever they show.
 
-Rust 1.100+ is the target baseline. No experiment is considered passed without recorded evidence.
+- BL-001: [offline convergence and restart](experiments/BL-001/README.md). Published: native replica positive, Firefox failure recorded negative and assessed inconclusive.
+- BL-002 to BL-009: specified in issues #10 to #17 (real browser sync, Cell, post-quantum, lifecycle, Memory, Honeycomb, OpenNTL, Mzizi). No results until they have run.
+
+The interactive two-browser demo is not live yet (see issue #5).
+
+The workspace is pinned to Rust 1.100.0. No experiment is considered passed without recorded evidence.
