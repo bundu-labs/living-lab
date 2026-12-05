@@ -1,0 +1,13 @@
+---
+interface Props {
+  phase: "reported" | "specified" | "blocked";
+}
+const { phase } = Astro.props;
+const label = { reported: "results published", specified: "planned", blocked: "blocked" }[phase];
+const dot = { reported: "bg-malachite", specified: "bg-cobalt", blocked: "bg-gold" }[phase];
+---
+
+<span class="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-sm text-foreground">
+  <span class={`inline-block size-2.5 rounded-full ${dot}`} aria-hidden="true"></span>
+  {label}
+</span>

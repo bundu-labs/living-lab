@@ -1,0 +1,17 @@
+---
+// A result status as a round colour dot plus the word, so colour is never the
+// only signal. Colours are Mzizi mineral tokens; text stays foreground.
+interface Props {
+  status: "positive" | "negative" | "inconclusive";
+}
+const { status } = Astro.props;
+const dot = { positive: "bg-malachite", negative: "bg-terracotta", inconclusive: "bg-gold" }[status];
+---
+
+<span
+  class="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-sm font-medium text-foreground"
+  data-status={status}
+>
+  <span class={`inline-block size-2.5 rounded-full ${dot}`} aria-hidden="true"></span>
+  {status}
+</span>

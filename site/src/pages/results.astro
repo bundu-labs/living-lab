@@ -1,0 +1,29 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "@bundu/ui/Section.astro";
+import SectionHeader from "@bundu/ui/SectionHeader.astro";
+import ResultBadge from "../components/ResultBadge.astro";
+import { allResults } from "../data/results";
+const results = allResults().sort((a, b) => b.run_at.localeCompare(a.run_at));
+---
+
+<Base title="Results — Machine-readable evidence" description="Every Living Laboratory result as versioned JSON, validated against a published schema.">
+  <Section>
+    <SectionHeader as="h1" eyebrow="Open data" title="Results" description="Versioned JSON with source revisions, environment, methodology, expected and observed outcomes and evidence. Results are append-only." />
+    <ul class="flex flex-wrap gap-2">
+      <li><a class="hit-area inline-flex items-center underline" href="/results/index.json">Index (JSON)</a></li>
+      <li><a class="hit-area inline-flex items-center underline" href="/schemas/experiment-result.v1.schema.json">Schema v1 (JSON Schema)</a></li>
+    </ul>
+    <ul class="grid gap-3">
+      {
+        results.map((r) => (
+          <li class="flex flex-wrap items-center gap-3">
+            <ResultBadge status={r.status} />
+            <a class="hit-area inline-flex items-center underline" href={`/experiments/${r.experiment.toLowerCase()}#${r.run_id}`}>{r.experiment}: {r.title}</a>
+            <a class="hit-area inline-flex items-center underline" href={`/${r.file}`}>JSON</a>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+</Base>

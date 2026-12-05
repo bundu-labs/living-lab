@@ -1,0 +1,8 @@
+@import "tailwindcss";
+/* Tokens, the Bundu floor (density) and the base, component and utility layers. */
+@import "@bundu/ui/styles/globals.css";
+@import "@bundu/ui/styles/brand-bundu.css";
+@config "../../tailwind.config.mjs";
+
+@source "../../node_modules/@bundu/ui/src";
+@source inline("{bg,text,border,ring}-{cobalt,tanzanite,malachite,gold,terracotta,sodalite,copper}{,-container,-on-container}");

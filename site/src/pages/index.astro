@@ -1,0 +1,64 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "@bundu/ui/Hero.astro";
+import Section from "@bundu/ui/Section.astro";
+import SectionHeader from "@bundu/ui/SectionHeader.astro";
+import Card from "@bundu/ui/Card.astro";
+import PhaseBadge from "../components/PhaseBadge.astro";
+import ResultBadge from "../components/ResultBadge.astro";
+import { experiments } from "../data/experiments";
+import { allResults } from "../data/results";
+
+const results = allResults();
+const count = (s: string) => results.filter((r) => r.status === s).length;
+---
+
+<Base
+  title="Living Laboratory — Bundu Foundation"
+  description="Open research laboratory: reproducible experiments with positive, negative and inconclusive results, published with evidence."
+>
+  <Hero
+    title="Experiments that tell the truth"
+    subtitle="Bundu Living Laboratory"
+    description="We test the technology the Bundu ecosystem builds on, in public, with synthetic data and pinned implementations. Every outcome is published: what worked, what failed and what we could not decide."
+    primaryCTA={{ text: "See the experiments", href: "/experiments" }}
+    secondaryCTA={{ text: "Read the charter", href: "/charter" }}
+  />
+  <Section bg="secondary">
+    <SectionHeader
+      eyebrow="So far"
+      title="Results published to date"
+      description="Counts are read from the machine-readable results in the repository, not typed in."
+    />
+    <ul class="grid gap-4 sm:grid-cols-3">
+      {
+        (["positive", "negative", "inconclusive"] as const).map((s) => (
+          <li>
+            <Card size="sm" class="px-4">
+              <ResultBadge status={s} />
+              <p class="text-h1 font-serif">{count(s)}</p>
+            </Card>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+  <Section>
+    <SectionHeader eyebrow="Register" title="Nine experiments" description="One tracking issue each. Planned experiments have a concrete plan and no results yet." />
+    <ul class="grid gap-4 md:grid-cols-2">
+      {
+        experiments.map((e) => (
+          <li>
+            <Card class="px-5">
+              <h3 class="text-h3 font-semibold">
+                <a href={`/experiments/${e.id.toLowerCase()}`} class="hit-area inline-flex items-center underline">{e.id}: {e.title}</a>
+              </h3>
+              <p>{e.summary}</p>
+              <div><PhaseBadge phase={e.phase} /></div>
+            </Card>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+</Base>

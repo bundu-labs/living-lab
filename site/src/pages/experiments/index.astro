@@ -1,0 +1,33 @@
+---
+import Base from "../../layouts/Base.astro";
+import Section from "@bundu/ui/Section.astro";
+import SectionHeader from "@bundu/ui/SectionHeader.astro";
+import Card from "@bundu/ui/Card.astro";
+import PhaseBadge from "../../components/PhaseBadge.astro";
+import { experiments, REPO } from "../../data/experiments";
+---
+
+<Base title="Experiments — Open register" description="The register of Living Laboratory experiments BL-001 to BL-009 and where each one stands.">
+  <Section>
+    <SectionHeader as="h1" eyebrow="Register" title="Experiments" description="Each has a hypothesis, a pinned implementation and a stated way to be inconclusive." />
+    <ul class="grid gap-4">
+      {
+        experiments.map((e) => (
+          <li>
+            <Card class="px-5">
+              <h2 class="text-h3 font-semibold">
+                <a href={`/experiments/${e.id.toLowerCase()}`} class="hit-area inline-flex items-center underline">{e.id}: {e.title}</a>
+              </h2>
+              <p>{e.summary}</p>
+              {e.note && <p class="text-muted-foreground">{e.note}</p>}
+              <div class="flex flex-wrap items-center gap-3">
+                <PhaseBadge phase={e.phase} />
+                <a class="hit-area inline-flex items-center underline" href={`${REPO}/issues/${e.issue}`}>Tracking issue</a>
+              </div>
+            </Card>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+</Base>

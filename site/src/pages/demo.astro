@@ -1,0 +1,29 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "@bundu/ui/Section.astro";
+import SectionHeader from "@bundu/ui/SectionHeader.astro";
+import Alert from "@bundu/ui/Alert.astro";
+import { REPO } from "../data/experiments";
+---
+
+<Base title="Demo — Two browsers" description="The interactive two-browser synchronisation demo is not live yet. This page says what it will be and what stands in the way.">
+  <Section>
+    <SectionHeader as="h1" eyebrow="Interactive" title="Two-browser demo" description="Disconnect one browser, write on both, reconnect and watch them converge." />
+    <Alert>
+      <p>
+        <strong>Not live.</strong> No demo is running, and nothing on this page simulates one. It will go live only with a real relay and the real SiafuDB web
+        build, and it will show the same failures the experiments show.
+      </p>
+    </Alert>
+    <h2 class="text-h2 font-serif">What it needs</h2>
+    <ul class="list-disc ps-6">
+      <li>The SiafuDB web build (GSP compiled to WebAssembly) pinned by revision, running in both browsers.</li>
+      <li>A relay that stores and forwards sealed items it cannot read. The reference relay is <code>gsp-relay</code>, a Rust server, which cannot run inside a Cloudflare Worker and needs a container host.</li>
+      <li>Isolated synthetic sessions, rate limits, expiry and cleanup, and no personal data.</li>
+    </ul>
+    <p>
+      Progress is tracked in <a class="underline" href={`${REPO}/issues/5`}>issue 5</a>. Browser behaviour already measured is in
+      <a class="underline" href="/experiments/bl-001">BL-001</a>, including a Firefox failure we have not explained.
+    </p>
+  </Section>
+</Base>

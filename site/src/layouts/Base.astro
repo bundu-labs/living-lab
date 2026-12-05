@@ -1,0 +1,69 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const nav = [
+  { href: "/experiments", label: "Experiments" },
+  { href: "/results", label: "Results" },
+  { href: "/demo", label: "Demo" },
+  { href: "/charter", label: "Charter" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta name="color-scheme" content="light dark" />
+  </head>
+  <body class="bg-canvas text-foreground antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only hit-area">Skip to content</a>
+    <header class="border-b border-border">
+      <div class="container-custom flex flex-wrap items-center justify-between gap-4 py-3">
+        <a href="/" class="hit-area inline-flex items-center gap-2 font-semibold">
+          <span class="inline-block size-3 rounded-full bg-copper" aria-hidden="true"></span>
+          Bundu Living Laboratory
+        </a>
+        <nav aria-label="Primary">
+          <ul class="flex flex-wrap items-center gap-2">
+            {
+              nav.map((n) => (
+                <li>
+                  <a href={n.href} class="hit-area inline-flex items-center rounded-full px-3 hover:bg-secondary">
+                    {n.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="border-t border-border bg-secondary">
+      <div class="container-custom flex flex-wrap items-center justify-between gap-4 py-6 text-sm">
+        <p>Building for a world beyond Web3. Grounded in Ubuntu: I am because we are.</p>
+        <ul class="flex flex-wrap gap-2">
+          <li><a class="hit-area inline-flex items-center px-3 underline" href="https://github.com/bundu-labs/living-lab">Source</a></li>
+          <li><a class="hit-area inline-flex items-center px-3 underline" href="/results/index.json">Results index</a></li>
+          <li><a class="hit-area inline-flex items-center px-3 underline" href="https://www.bundu.org">Bundu Foundation</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
