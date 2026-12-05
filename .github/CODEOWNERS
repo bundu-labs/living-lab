@@ -1,0 +1,8 @@
+# Default reviewer for everything in this repository.
+* @bryanfawcett
+
+/CHARTER.md @bryanfawcett
+/SECURITY.md @bryanfawcett
+/LICENSE @bryanfawcett
+/.github/ @bryanfawcett
+/results/ @bryanfawcett

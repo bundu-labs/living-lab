@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability (private)
+    url: https://github.com/bundu-labs/living-lab/security/advisories/new
+    about: Do NOT open a public issue. Report privately.
+  - name: Ask a question or share an idea
+    url: https://github.com/bundu-labs/living-lab/discussions
+    about: Open-ended questions and ideas belong in Discussions.
