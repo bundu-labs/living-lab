@@ -93,3 +93,17 @@ jobs:
         run: cargo run -q --locked -p living-lab-runner -- schema-check schemas/experiment-result.v1.schema.json
       - name: Every committed result validates
         run: cargo run -q --locked -p living-lab-runner -- validate results
+
+  bl-001:
+    name: experiment / BL-001
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup show active-toolchain
+      - name: Record the pinned implementation revision
+        run: grep -A3 'name = "gsp-sync"' Cargo.lock
+      - name: Run BL-001 against the pinned real implementation
+        run: cargo test --locked -p bl-001 -- --nocapture

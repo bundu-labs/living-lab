@@ -1,0 +1,17 @@
+[package]
+name = "bl-001"
+description = "BL-001: offline convergence and restart of real GSP replicas"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+# The implementation under test, pinned by git revision (siafuDB/siafudb-gsp
+# main at the Rust 1.100 workspace baseline, PR #8). Never a mock.
+gsp-sync = { git = "https://github.com/siafuDB/siafudb-gsp", rev = "a01ba1a3546833afcbed4a00694406f6a9757574" }
+
+[lints.rust]
+unsafe_code = "forbid"
