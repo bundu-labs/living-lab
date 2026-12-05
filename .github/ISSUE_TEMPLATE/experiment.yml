@@ -1,0 +1,55 @@
+name: Experiment
+description: Propose or track a laboratory experiment (BL-nnn).
+title: 'feat: BL-nnn '
+labels: [experiment]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read the [charter](../blob/main/CHARTER.md) first. Use synthetic data
+        only. Never include personal data, secrets or held-out benchmark tasks.
+
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis
+      description: What do we expect to be true?
+    validations:
+      required: true
+
+  - type: textarea
+    id: implementation
+    attributes:
+      label: Implementation under test
+      description: Repository and git revision (pinned). No mocks presented as evidence.
+    validations:
+      required: true
+
+  - type: textarea
+    id: method
+    attributes:
+      label: Method and environment
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected outcome
+    validations:
+      required: true
+
+  - type: textarea
+    id: inconclusive
+    attributes:
+      label: What would inconclusive look like?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: charter
+    attributes:
+      label: Charter
+      options:
+        - label: I agree to publish positive, negative and inconclusive results.
+          required: true
