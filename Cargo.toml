@@ -4,6 +4,7 @@ members = [
   "crates/living-lab-results",
   "crates/living-lab-fixtures",
   "crates/living-lab-runner",
+  "experiments/BL-001",
 ]
 
 [workspace.package]
