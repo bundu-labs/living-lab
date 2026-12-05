@@ -1,0 +1,47 @@
+{
+  "run_id": "BL-001-2026-12-05-firefox-rejoin-attempt1",
+  "title": "Firefox: rejoined device's writes did not arrive (CI attempt 1)",
+  "run_at": "2026-12-05T17:38:06Z",
+  "status": "negative",
+  "source_revisions": [
+    {
+      "repository": "siafuDB/siafudb",
+      "revision": "9beee82c4d7b7fd13e4260d2c040fe0590dc35be",
+      "description": "head of siafudb#72 (build/rust-1-100) at the time of CI run 47548951494"
+    },
+    {
+      "repository": "siafuDB/siafudb-gsp",
+      "revision": "5455b11f86ddcf27c4bc4b618176a20578b4b726",
+      "description": "gsp-sync and gsp-relay pinned by siafudb at that head (from the CI log)"
+    }
+  ],
+  "environment": {
+    "os": "Ubuntu 26.04 (GitHub-hosted ubuntu-latest)",
+    "arch": "x86_64",
+    "toolchain": "rustc 1.100.1; Node v24.22.3; vitest 5.1.0",
+    "browser": "Firefox 159.0 (playwright firefox v1572, headless)"
+  },
+  "methodology": "Observed CI run 47548951494 (workflow 'CI / Platforms'), attempt 1, job 'Web e2e (firefox)': vitest e2e suite sync.e2e.ts against a real gsp-relay binary built from the pinned GSP revision, two browser contexts. Not reproduced by the laboratory.",
+  "expected": "All 15 sync tests pass, including 'a restored device that uploads before reading the relay needs to rejoin, and loses none of its writes'.",
+  "observed": "1 of 24 tests failed (23 passed): that test, after 37296 ms, with 'timed out waiting for: the rejoined device's writes to arrive'. Device status at timeout: connected true, pendingUploads 0, pendingDownloads 1, lastError null. The two other e2e files and WebKit passed in the same attempt.",
+  "evidence": [
+    {
+      "kind": "ci-run",
+      "location": "https://github.com/siafuDB/siafudb/actions/runs/47548951494/attempts/1",
+      "description": "Attempt 1 of the run; failing job https://github.com/siafuDB/siafudb/actions/runs/47548951494/job/145764025413"
+    },
+    {
+      "kind": "issue",
+      "location": "https://github.com/siafuDB/siafudb/issues/73",
+      "description": "Tracking issue for the failure."
+    }
+  ],
+  "limitations": [
+    "Single observed failure; cause unknown.",
+    "Not reproduced locally or on a different revision.",
+    "The timeout was not changed and browser coverage was not disabled."
+  ],
+  "schema_version": "1.0.0",
+  "experiment": "BL-001",
+  "synthetic_data_only": true
+}

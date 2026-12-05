@@ -1,0 +1,46 @@
+{
+  "run_id": "BL-001-2026-12-06-firefox-rejoin-assessment",
+  "title": "Firefox rejoin timeout: intermittent, cause not established",
+  "run_at": "2026-12-06T00:00:00Z",
+  "status": "inconclusive",
+  "source_revisions": [
+    {
+      "repository": "siafuDB/siafudb",
+      "revision": "9beee82c4d7b7fd13e4260d2c040fe0590dc35be",
+      "description": "head of siafudb#72 (build/rust-1-100) at the time of CI run 47548951494"
+    },
+    {
+      "repository": "siafuDB/siafudb-gsp",
+      "revision": "5455b11f86ddcf27c4bc4b618176a20578b4b726",
+      "description": "gsp-sync and gsp-relay pinned by siafudb at that head (from the CI log)"
+    }
+  ],
+  "environment": {
+    "os": "Ubuntu 26.04 (GitHub-hosted ubuntu-latest)",
+    "arch": "x86_64",
+    "toolchain": "rustc 1.100.1; Node v24.22.3; vitest 5.1.0",
+    "browser": "Firefox 159.0 (playwright firefox v1572, headless)"
+  },
+  "methodology": "Compared the two attempts of CI run 47548951494 for the same commit and pins.",
+  "expected": "The e2e result is the same on every attempt of the same commit.",
+  "observed": "Attempt 1 failed (pendingDownloads stuck at 1 while connected) and attempt 2 passed. With one failure and one pass on identical inputs the rejoin behaviour is intermittent in CI, but whether the fault is in GSP reconnect or replay, in the browser build, or in test timing cannot be told from this evidence.",
+  "evidence": [
+    {
+      "kind": "issue",
+      "location": "https://github.com/siafuDB/siafudb/issues/73",
+      "description": "Open investigation; requests reproduction on the current pin and then on GSP a01ba1a."
+    }
+  ],
+  "limitations": [
+    "Not reproduced by the laboratory; BL-002 owns real-browser synchronisation experiments.",
+    "Two samples only.",
+    "Closing this needs repeated runs on the pinned and the upgraded GSP revisions."
+  ],
+  "supersedes": [
+    "BL-001-2026-12-05-firefox-rejoin-attempt1",
+    "BL-001-2026-12-05-firefox-rejoin-attempt2"
+  ],
+  "schema_version": "1.0.0",
+  "experiment": "BL-001",
+  "synthetic_data_only": true
+}

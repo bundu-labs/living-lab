@@ -1,0 +1,35 @@
+{
+  "run_id": "BL-001-2026-12-05-gsp-pr11-ci",
+  "title": "GSP PR 11 CI: offline convergence test never ran",
+  "run_at": "2026-12-05T17:52:36Z",
+  "status": "negative",
+  "source_revisions": [
+    {
+      "repository": "siafuDB/siafudb-gsp",
+      "revision": "4bd6e084349e4ab59ba22c6851afa04764925a44",
+      "description": "head of siafudb-gsp#11 (base a01ba1a, main)"
+    }
+  ],
+  "environment": {
+    "os": "Ubuntu 26.04 (GitHub-hosted ubuntu-latest)",
+    "arch": "x86_64",
+    "toolchain": "rustc 1.100.1, cargo 1.100.1"
+  },
+  "methodology": "Inspected the CI run of siafuDB/siafudb-gsp#11, job 'fmt, clippy, test'. No re-run, no code change.",
+  "expected": "cargo fmt, clippy -D warnings and the test suite pass, so the CI result is evidence that the new BL-001 test passes.",
+  "observed": "'cargo fmt --all --check' failed on crates/gsp-sync/tests/bl001_offline.rs (formatting diffs in two places); the clippy and test steps were skipped, so CI produced no evidence either way about the test. 'All checks green' and CodeQL also failed on that PR; CodeQL is org-controlled and was not investigated.",
+  "evidence": [
+    {
+      "kind": "ci-run",
+      "location": "https://github.com/siafuDB/siafudb-gsp/actions/runs/47550362135/job/145768407039",
+      "description": "Job log: fmt step failed, clippy and test steps skipped."
+    }
+  ],
+  "limitations": [
+    "Says nothing about whether the test logic passes; see BL-001-2026-12-06-offline-restart-native.",
+    "The failure is formatting only, observed from the log; the fix was not applied to the upstream PR."
+  ],
+  "schema_version": "1.0.0",
+  "experiment": "BL-001",
+  "synthetic_data_only": true
+}

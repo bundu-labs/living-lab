@@ -1,0 +1,54 @@
+{
+  "run_id": "BL-001-2026-12-06-offline-restart-native",
+  "title": "Real GSP replicas converge after offline writes, restart and replay",
+  "run_at": "2026-12-06T00:00:00Z",
+  "status": "positive",
+  "source_revisions": [
+    {
+      "repository": "siafuDB/siafudb-gsp",
+      "revision": "a01ba1a3546833afcbed4a00694406f6a9757574",
+      "description": "gsp-sync under test, pinned in Cargo.toml and Cargo.lock (main, Rust 1.100 workspace baseline, PR 8)"
+    },
+    {
+      "repository": "siafuDB/siafudb-gsp",
+      "revision": "4bd6e084349e4ab59ba22c6851afa04764925a44",
+      "description": "origin of the test logic (siafudb-gsp#11 head); rustfmt applied, logic unchanged"
+    },
+    {
+      "repository": "bundu-labs/living-lab",
+      "revision": "1b41a35e59a6d85e93b5b18d732f91835623b719",
+      "description": "experiments/BL-001 as run in living-lab#8 CI"
+    }
+  ],
+  "environment": {
+    "os": "Ubuntu 26.04 (GitHub-hosted ubuntu-latest)",
+    "arch": "x86_64",
+    "toolchain": "rustc 1.100.1, cargo 1.100.1",
+    "notes": "Also run locally on macOS aarch64 with rustc 1.100.0 against the same pinned revision; passed. The full gsp-sync suite (including adversarial and property tests) passed locally as well."
+  },
+  "methodology": "experiments/BL-001/tests/offline_restart_convergence.rs: create two Replica instances on one graph, exchange initial state through an in-memory Vec relay, write one node on each side while offline, serialise and restore replica B via to_bytes/from_bytes, push and pull, then replay every relayed item again and compare snapshots, cursors and fork flags.",
+  "expected": "Both replicas hold both nodes; snapshots are equal; a full replay changes nothing; no fork is reported.",
+  "observed": "The test passed: both replicas hold both nodes, snapshots equal, replay is idempotent, cursor equals the relay length, no fork.",
+  "evidence": [
+    {
+      "kind": "ci-run",
+      "location": "https://github.com/bundu-labs/living-lab/actions/runs/47552892283/job/145776375365",
+      "description": "Job 'experiment / BL-001' on living-lab#8: cargo test -p bl-001 passed."
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-001/tests/offline_restart_convergence.rs",
+      "description": "The test as run."
+    }
+  ],
+  "limitations": [
+    "The relay is an in-memory Vec; gsp-relay, HTTP, TLS, latency and loss are not exercised.",
+    "No browser is involved.",
+    "Fixed test keys; nothing is claimed about post-quantum protection.",
+    "A single deterministic scenario: it does not show convergence in general."
+  ],
+  "supersedes": [],
+  "schema_version": "1.0.0",
+  "experiment": "BL-001",
+  "synthetic_data_only": true
+}

@@ -1,0 +1,41 @@
+{
+  "run_id": "BL-001-2026-12-05-firefox-rejoin-attempt2",
+  "title": "Firefox: same run re-run on the same commit passed (CI attempt 2)",
+  "run_at": "2026-12-05T17:48:09Z",
+  "status": "positive",
+  "source_revisions": [
+    {
+      "repository": "siafuDB/siafudb",
+      "revision": "9beee82c4d7b7fd13e4260d2c040fe0590dc35be",
+      "description": "head of siafudb#72 (build/rust-1-100) at the time of CI run 47548951494"
+    },
+    {
+      "repository": "siafuDB/siafudb-gsp",
+      "revision": "5455b11f86ddcf27c4bc4b618176a20578b4b726",
+      "description": "gsp-sync and gsp-relay pinned by siafudb at that head (from the CI log)"
+    }
+  ],
+  "environment": {
+    "os": "Ubuntu 26.04 (GitHub-hosted ubuntu-latest)",
+    "arch": "x86_64",
+    "toolchain": "rustc 1.100.1; Node v24.22.3; vitest 5.1.0",
+    "browser": "Firefox 159.0 (playwright firefox v1572, headless)"
+  },
+  "methodology": "Observed attempt 2 (a re-run) of CI run 47548951494, job 'Web e2e (firefox)', same commit and pins as attempt 1.",
+  "expected": "All sync tests pass.",
+  "observed": "The job passed, including the test that failed in attempt 1.",
+  "evidence": [
+    {
+      "kind": "ci-run",
+      "location": "https://github.com/siafuDB/siafudb/actions/runs/47548951494/job/145767059222",
+      "description": "Passing Firefox job, attempt 2."
+    }
+  ],
+  "limitations": [
+    "A single passing re-run does not show the defect is fixed; it shows the failure is not deterministic.",
+    "A re-run may differ in runner speed and scheduling."
+  ],
+  "schema_version": "1.0.0",
+  "experiment": "BL-001",
+  "synthetic_data_only": true
+}
