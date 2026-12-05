@@ -1,0 +1,25 @@
+{
+  "name": "@bundu-labs/living-lab-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Public site for the Bundu Living Laboratory (lab.bundu.org)",
+  "type": "module",
+  "scripts": {
+    "prebuild": "node scripts/sync-results.mjs",
+    "dev": "node scripts/sync-results.mjs && astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@bundu/ui": ">=0.17.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.87.0"
+  }
+}

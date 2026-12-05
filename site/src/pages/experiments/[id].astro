@@ -1,0 +1,93 @@
+---
+import Base from "../../layouts/Base.astro";
+import Section from "@bundu/ui/Section.astro";
+import SectionHeader from "@bundu/ui/SectionHeader.astro";
+import Card from "@bundu/ui/Card.astro";
+import ResultBadge from "../../components/ResultBadge.astro";
+import PhaseBadge from "../../components/PhaseBadge.astro";
+import { experiments, REPO } from "../../data/experiments";
+import { byExperiment } from "../../data/results";
+
+export function getStaticPaths() {
+  return experiments.map((e) => ({ params: { id: e.id.toLowerCase() }, props: { e } }));
+}
+const { e } = Astro.props;
+const results = byExperiment(e.id).sort((a, b) => a.run_at.localeCompare(b.run_at));
+---
+
+<Base title={`${e.id} — ${e.title}`} description={e.summary}>
+  <Section>
+    <SectionHeader as="h1" eyebrow={e.id} title={e.title} description={e.summary} />
+    <div class="flex flex-wrap items-center gap-3">
+      <PhaseBadge phase={e.phase} />
+      <a class="hit-area inline-flex items-center underline" href={`${REPO}/issues/${e.issue}`}>Tracking issue</a>
+      {e.phase === "reported" && (
+        <a class="hit-area inline-flex items-center underline" href={`${REPO}/tree/main/experiments/${e.id}`}>Experiment source</a>
+      )}
+    </div>
+    {e.note && <p>{e.note}</p>}
+  </Section>
+  <Section bg="secondary">
+    <h2 class="text-h2 font-serif">Results</h2>
+    {
+      results.length === 0 ? (
+        <p>No results yet. A planned experiment has none until it has run, and nothing here is estimated.</p>
+      ) : (
+        <ol class="grid gap-4">
+          {results.map((r) => (
+            <li id={r.run_id}>
+              <Card class="px-5">
+                <h3 class="text-h3 font-semibold">{r.title}</h3>
+                <div class="flex flex-wrap items-center gap-3">
+                  <ResultBadge status={r.status} />
+                  <time datetime={r.run_at}>{r.run_at.slice(0, 10)}</time>
+                  <a class="hit-area inline-flex items-center underline" href={`/${r.file}`}>JSON</a>
+                </div>
+                <dl class="grid gap-2">
+                  <div><dt class="font-semibold">Expected</dt><dd>{r.expected}</dd></div>
+                  <div><dt class="font-semibold">Observed</dt><dd>{r.observed}</dd></div>
+                  <div><dt class="font-semibold">Method</dt><dd>{r.methodology}</dd></div>
+                  <div>
+                    <dt class="font-semibold">Pinned revisions</dt>
+                    <dd>
+                      <ul>
+                        {r.source_revisions.map((s) => (
+                          <li><code>{s.repository}@{s.revision.slice(0, 12)}</code>: {s.description}</li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt class="font-semibold">Environment</dt>
+                    <dd>{r.environment.os}, {r.environment.arch}, {r.environment.toolchain}{r.environment.browser ? `, ${r.environment.browser}` : ""}</dd>
+                  </div>
+                  <div>
+                    <dt class="font-semibold">Evidence</dt>
+                    <dd>
+                      <ul>
+                        {r.evidence.map((ev) => (
+                          <li>
+                            {ev.location.startsWith("http") ? <a class="underline" href={ev.location}>{ev.description}</a> : <span>{ev.description} (<code>{ev.location}</code>)</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt class="font-semibold">Limitations</dt>
+                    <dd>
+                      <ul class="list-disc ps-6">{r.limitations.map((l) => <li>{l}</li>)}</ul>
+                    </dd>
+                  </div>
+                  {r.supersedes && r.supersedes.length > 0 && (
+                    <div><dt class="font-semibold">Follows up</dt><dd>{r.supersedes.join(", ")}</dd></div>
+                  )}
+                </dl>
+              </Card>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+  </Section>
+</Base>

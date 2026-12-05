@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "@bundu/ui/Section.astro";
+import SectionHeader from "@bundu/ui/SectionHeader.astro";
+---
+
+<Base title="Charter — Ubuntu in practice" description="How the Living Laboratory works: publish every outcome, state limitations, keep evidence reproducible.">
+  <Section>
+    <SectionHeader as="h1" eyebrow="Charter" title="How we work" description="Ubuntu: I am because we are. We share what we learn, including what did not work." />
+    <ol class="list-decimal ps-6 grid gap-2">
+      <li><strong>Publish every outcome.</strong> Positive, negative and inconclusive results are all contributions.</li>
+      <li><strong>State the limitations.</strong> Each result says what it does not show.</li>
+      <li><strong>Evidence you can reproduce.</strong> Source revision, environment, method, expected and observed outcomes and raw evidence.</li>
+      <li><strong>Real implementations only.</strong> Pinned by git revision. Test doubles are labelled and never offered as evidence.</li>
+      <li><strong>Failures stay visible.</strong> A fix adds a new result; it never edits an old one.</li>
+      <li><strong>Dignity.</strong> We credit the people whose work we test.</li>
+    </ol>
+    <h2 class="text-h2 font-serif">Boundaries</h2>
+    <ul class="list-disc ps-6">
+      <li>Synthetic data only. No personal data.</li>
+      <li>No secrets in the repository, results or logs.</li>
+      <li>No held-out benchmark tasks.</li>
+      <li>Private repositories are not linked from this site.</li>
+    </ul>
+    <p><a class="hit-area inline-flex items-center underline" href="https://github.com/bundu-labs/living-lab/blob/main/CHARTER.md">The full charter on GitHub</a></p>
+  </Section>
+</Base>
