@@ -4,7 +4,7 @@
 
 Public reproducible research grounded in Ubuntu. Publish positive, negative and inconclusive results using synthetic data and pinned implementations.
 
-Planned public home: https://lab.bundu.org (deployment pending).
+Planned public home: <https://lab.bundu.org> (deployment pending).
 
 ## Experiments
 
