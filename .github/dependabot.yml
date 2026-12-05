@@ -21,3 +21,24 @@ updates:
     groups:
       all:
         patterns: ['*']
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Africa/Harare
+    open-pull-requests-limit: 2
+    cooldown:
+      default-days: 7
+    reviewers:
+      - bryanfawcett
+    labels:
+      - dependencies
+      - rust
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      all:
+        patterns: ['*']

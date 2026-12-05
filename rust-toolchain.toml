@@ -1,0 +1,6 @@
+[toolchain]
+# Rust 1.100.0 is the current stable that was available when the workspace was
+# bootstrapped (2026-12-06); 1.100.1 had just been released. Bump deliberately.
+channel = "1.100.0"
+profile = "minimal"
+components = ["rustfmt", "clippy"]
