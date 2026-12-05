@@ -90,8 +90,6 @@ jobs:
           persist-credentials: false
       - run: rustup show active-toolchain
       - name: The committed schema matches the Rust types
-        run: |
-          cargo run -q --locked -p living-lab-runner -- schema > "$RUNNER_TEMP/schema.json"
-          diff -u schemas/experiment-result.v1.schema.json "$RUNNER_TEMP/schema.json"
+        run: cargo run -q --locked -p living-lab-runner -- schema-check schemas/experiment-result.v1.schema.json
       - name: Every committed result validates
         run: cargo run -q --locked -p living-lab-runner -- validate results

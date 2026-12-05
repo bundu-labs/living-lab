@@ -123,6 +123,14 @@ pub fn schema_json() -> String {
     out
 }
 
+/// Whether `committed` is the same JSON document as the schema generated from
+/// the Rust types. Compared as parsed JSON so formatting (oxfmt) does not matter.
+pub fn schema_matches(committed: &str) -> bool {
+    let generated: Result<serde_json::Value, _> = serde_json::from_str(&schema_json());
+    let committed: Result<serde_json::Value, _> = serde_json::from_str(committed);
+    matches!((generated, committed), (Ok(a), Ok(b)) if a == b)
+}
+
 /// Problems found while validating a result document.
 #[derive(Debug, PartialEq, Eq)]
 pub struct ValidationError(pub Vec<String>);
@@ -228,10 +236,9 @@ mod tests {
     #[test]
     fn committed_schema_is_current() {
         let committed = include_str!("../../../schemas/experiment-result.v1.schema.json");
-        assert_eq!(
-            committed,
-            schema_json(),
-            "regenerate with: cargo run -p living-lab-runner -- schema > schemas/experiment-result.v1.schema.json"
+        assert!(
+            schema_matches(committed),
+            "regenerate with: cargo run -p living-lab-runner -- schema, then format with oxfmt"
         );
     }
 }

@@ -111,17 +111,11 @@
         },
         "browser": {
           "description": "Browser name and version, when a browser was part of the experiment.",
-          "type": [
-            "string",
-            "null"
-          ]
+          "type": ["string", "null"]
         },
         "notes": {
           "description": "Free-form notes about the environment.",
-          "type": [
-            "string",
-            "null"
-          ]
+          "type": ["string", "null"]
         },
         "os": {
           "description": "Operating system, for example `ubuntu-24.04`.",
@@ -133,11 +127,7 @@
         }
       },
       "additionalProperties": false,
-      "required": [
-        "os",
-        "arch",
-        "toolchain"
-      ]
+      "required": ["os", "arch", "toolchain"]
     },
     "Evidence": {
       "description": "A piece of raw evidence backing the observation.",
@@ -157,19 +147,12 @@
         },
         "sha256": {
           "description": "Lowercase hex SHA-256 of the artifact, when it is a file.",
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": ["string", "null"],
           "pattern": "^[0-9a-f]{64}$"
         }
       },
       "additionalProperties": false,
-      "required": [
-        "kind",
-        "location",
-        "description"
-      ]
+      "required": ["kind", "location", "description"]
     },
     "SourceRevision": {
       "description": "One implementation under test, pinned by git revision.",
@@ -191,11 +174,7 @@
         }
       },
       "additionalProperties": false,
-      "required": [
-        "repository",
-        "revision",
-        "description"
-      ]
+      "required": ["repository", "revision", "description"]
     },
     "Status": {
       "description": "Outcome of an experiment.",
