@@ -96,6 +96,8 @@ fn list(dir: &str) -> ExitCode {
 }
 
 fn main() -> ExitCode {
+    // Arguments only select a subcommand; nothing here is a security decision.
+    // nosemgrep: rust.lang.security.args-os.args-os
     let args: Vec<String> = std::env::args_os()
         .skip(1)
         .map(|a| a.to_string_lossy().into_owned())
