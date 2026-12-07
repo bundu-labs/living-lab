@@ -1,0 +1,22 @@
+name: Native laboratory server
+on:
+  pull_request:
+    paths:
+      - 'server/**'
+      - 'Dockerfile'
+      - '.github/workflows/native-server.yml'
+permissions:
+  contents: read
+jobs:
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t living-lab-test .
+      - run: |
+          docker run -d --name lab -p 127.0.0.1:8080:8080 living-lab-test
+          trap 'docker logs lab; docker rm -f lab' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8080/healthz
+          curl -fsS http://127.0.0.1:8080/styles/site.css > /dev/null
+          curl -fsS http://127.0.0.1:8080/experiments | grep 'Run experiment'
+          curl -fsS -X POST http://127.0.0.1:8080/experiments/bl-001/run | grep 'Positive'
