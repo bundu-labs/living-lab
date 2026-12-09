@@ -1,22 +1,45 @@
 name: Native laboratory server
 on:
   pull_request:
-    paths:
-      - 'server/**'
-      - 'Dockerfile'
-      - '.github/workflows/native-server.yml'
+  merge_group:
 permissions:
   contents: read
 jobs:
   container:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - run: docker build -t living-lab-test .
-      - run: |
-          docker run -d --name lab -p 127.0.0.1:8080:8080 living-lab-test
-          trap 'docker logs lab; docker rm -f lab' EXIT
-          curl --retry 15 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8080/healthz
-          curl -fsS http://127.0.0.1:8080/styles/site.css > /dev/null
-          curl -fsS http://127.0.0.1:8080/experiments | grep 'Run experiment'
-          curl -fsS -X POST http://127.0.0.1:8080/experiments/bl-001/run | grep 'Positive'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the locked runtime image
+        run: docker build -t living-lab-test .
+      - name: Verify readiness, the shared stylesheet, and a real experiment
+        shell: bash
+        run: |
+          trap 'docker rm -f lab >/dev/null 2>&1 || true' EXIT
+          docker run -d --name lab -p 127.0.0.1::8080 living-lab-test
+          origin="http://$(docker port lab 8080/tcp)"
+          ready=false
+          for attempt in {1..30}; do
+            if curl -fsS --max-time 2 "$origin/healthz" | grep -Fq '"status":"ok"'; then
+              ready=true
+              break
+            fi
+            if [[ "$(docker inspect --format '{{.State.Running}}' lab)" != true ]]; then
+              break
+            fi
+            sleep 1
+          done
+          if [[ "$ready" != true ]]; then
+            docker inspect --format '{{json .State}}' lab
+            docker logs lab
+            exit 1
+          fi
+          docker exec lab /lab-healthcheck
+          curl -fsS --max-time 5 "$origin/styles/site.css" -o /tmp/lab-style.css
+          test -s /tmp/lab-style.css
+          curl -fsS --max-time 5 "$origin/experiments" -o /tmp/lab-experiments.html
+          grep -F 'Run experiment' /tmp/lab-experiments.html
+          curl -fsS --max-time 10 -X POST "$origin/experiments/bl-001/run" -o /tmp/lab-result.html
+          grep -F 'Positive' /tmp/lab-result.html

@@ -12,5 +12,5 @@ license = "Apache-2.0"
 bundu-site = { git = "https://github.com/bundu-labs/bundu-standards", rev = "f88b1b41b32e6ea89eb173730f6a9e00e00bf234" }
 axum = "0.8"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
-serde_json = "1"
+serde_json = "1.0.157"
 gsp-sync = { git = "https://github.com/siafuDB/siafudb-gsp", rev = "a01ba1a3546833afcbed4a00694406f6a9757574" }
