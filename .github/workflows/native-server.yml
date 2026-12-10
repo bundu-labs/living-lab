@@ -29,6 +29,7 @@ jobs:
             if [[ "$(docker inspect --format '{{.State.Running}}' lab)" != true ]]; then
               break
             fi
+            echo "Waiting for readiness (attempt $attempt)"
             sleep 1
           done
           if [[ "$ready" != true ]]; then
@@ -43,3 +44,4 @@ jobs:
           grep -F 'Run experiment' /tmp/lab-experiments.html
           curl -fsS --max-time 10 -X POST "$origin/experiments/bl-001/run" -o /tmp/lab-result.html
           grep -F 'Positive' /tmp/lab-result.html
+          python3 server/check-public.py "$origin"

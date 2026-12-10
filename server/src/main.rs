@@ -10,6 +10,8 @@ use axum::{
 use bundu_site::{NavLink, Page};
 use gsp_sync::{Change, Config, Replica};
 
+mod public;
+
 fn page(path: &str, title: &str, body: &str) -> Html<String> {
     Html(bundu_site::render_html(
         Page {
@@ -21,6 +23,9 @@ fn page(path: &str, title: &str, body: &str) -> Html<String> {
             brand: "Bundu Living Laboratory".into(),
             links: vec![
                 NavLink::new("Experiments", "/experiments"),
+                NavLink::new("Results", "/results"),
+                NavLink::new("Charter", "/charter"),
+                NavLink::new("Demo", "/demo"),
                 NavLink::new("Standards", "https://standards.bundu.org"),
             ],
             json_label: "JSON".into(),
@@ -44,7 +49,10 @@ async fn experiments() -> Html<String> {
     page(
         "/experiments",
         "Experiments",
-        "<h1>Experiments</h1><h2>BL-001 — Native replica convergence</h2><p>Execute real GSP replicas with synthetic data and an in-memory relay. This is not a browser or network test.</p><form method=\"post\" action=\"/experiments/bl-001/run\"><button type=\"submit\">Run experiment</button></form><p><a href=\"https://github.com/bundu-labs/living-lab/tree/main/results\">Published evidence</a></p>",
+        &format!(
+            "<h1>Experiments</h1>{}<h2>BL-001 — Native replica convergence</h2><p>Execute real GSP replicas with synthetic data and an in-memory relay. This is not a browser or network test.</p><form method=\"post\" action=\"/experiments/bl-001/run\"><button type=\"submit\">Run experiment</button></form><p><a href=\"https://github.com/bundu-labs/living-lab/tree/main/results\">Published evidence</a></p>",
+            public::experiment_list()
+        ),
     )
 }
 fn run() -> Result<bool, String> {
@@ -128,6 +136,7 @@ async fn log_request(request: Request, next: Next) -> Response {
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let app = Router::new()
+        .merge(public::router())
         .route("/", get(home))
         .route("/experiments", get(experiments))
         .route("/experiments/bl-001/run", post(execute))

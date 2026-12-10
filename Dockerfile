@@ -2,6 +2,10 @@
 FROM rust:1.100-slim-bookworm AS build
 WORKDIR /app
 COPY server ./server
+COPY results ./results
+COPY schemas ./schemas
+COPY site/src/data/experiment-register.json ./site/src/data/experiment-register.json
+COPY site/public/robots.txt ./site/public/robots.txt
 RUN cargo build --release --locked --manifest-path server/Cargo.toml && cp server/target/release/living-lab-server /server \
     && cp server/target/release/lab-healthcheck /lab-healthcheck
 FROM busybox:1.37.0-musl AS tools
