@@ -45,3 +45,16 @@ jobs:
           curl -fsS --max-time 10 -X POST "$origin/experiments/bl-001/run" -o /tmp/lab-result.html
           grep -F 'Positive' /tmp/lab-result.html
           python3 server/check-public.py "$origin"
+  pages:
+    name: native-server / pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The pages pass the shared accessibility audit, in Mzizi's docs shell
+        run: cargo test --locked --manifest-path server/Cargo.toml
