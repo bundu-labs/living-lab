@@ -1,60 +1,16 @@
-//! Native laboratory server using the canonical Standards shell.
+//! Native laboratory server: the pages of `living_lab_server::pages`, in Mzizi's docs shell,
+//! the published research record, and the native BL-001 run.
 use axum::{
     Router,
-    extract::Request,
+    extract::{OriginalUri, Path, Request},
     http::{StatusCode, header},
     middleware::{self, Next},
     response::{Html, IntoResponse, Response},
     routing::{get, post},
 };
-use bundu_site::{NavLink, Page};
 use gsp_sync::{Change, Config, Replica};
+use living_lab_server::{assets, pages};
 
-mod public;
-
-fn page(path: &str, title: &str, body: &str) -> Html<String> {
-    Html(bundu_site::render_html(
-        Page {
-            path: path.into(),
-            canonical: true,
-            origin: "https://lab.bundu.org".into(),
-            title: title.into(),
-            description: "Open reproducible Bundu research".into(),
-            brand: "Bundu Living Laboratory".into(),
-            links: vec![
-                NavLink::new("Experiments", "/experiments"),
-                NavLink::new("Results", "/results"),
-                NavLink::new("Charter", "/charter"),
-                NavLink::new("Demo", "/demo"),
-                NavLink::new("Standards", "https://standards.bundu.org"),
-            ],
-            json_label: "JSON".into(),
-            json_ld: None,
-            page_json: None,
-        },
-        "",
-        "<a href=\"https://www.bundu.org\">Bundu Foundation</a>",
-        body,
-    ))
-}
-
-async fn home() -> Html<String> {
-    page(
-        "/",
-        "Bundu Living Laboratory",
-        "<h1>Living Laboratory</h1><p>Building for a world beyond Web3.</p><p>Open research with positive, negative and inconclusive outcomes.</p><p><a href=\"/experiments\">Run an experiment</a></p>",
-    )
-}
-async fn experiments() -> Html<String> {
-    page(
-        "/experiments",
-        "Experiments",
-        &format!(
-            "<h1>Experiments</h1>{}<h2>BL-001 — Native replica convergence</h2><p>Execute real GSP replicas with synthetic data and an in-memory relay. This is not a browser or network test.</p><form method=\"post\" action=\"/experiments/bl-001/run\"><button type=\"submit\">Run experiment</button></form><p><a href=\"https://github.com/bundu-labs/living-lab/tree/main/results\">Published evidence</a></p>",
-            public::experiment_list()
-        ),
-    )
-}
 fn run() -> Result<bool, String> {
     let mut a = Replica::create([1; 32], [2; 32], [3; 24], Config::default())
         .map_err(|e| format!("{e:?}"))?;
@@ -104,14 +60,88 @@ async fn execute() -> Html<String> {
         Ok(Ok(false)) => "Negative — convergence checks failed",
         _ => "Inconclusive — execution error",
     };
-    page(
-        "/experiments/bl-001/run",
-        "Observed result",
-        &format!(
-            "<h1>Observed result</h1><p>{outcome}</p><p>Elapsed: {} ms</p><p>Native synthetic run; not a published research result or browser test.</p><p><a href=\"/experiments\">Run again</a></p>",
-            started.elapsed().as_millis()
-        ),
-    )
+    Html(pages::observed(outcome, started.elapsed().as_millis()))
+}
+fn not_found() -> Response {
+    (StatusCode::NOT_FOUND, Html(pages::not_found())).into_response()
+}
+fn json_response(body: impl IntoResponse) -> Response {
+    ([(header::CONTENT_TYPE, "application/json")], body).into_response()
+}
+async fn experiment(Path(id): Path<String>) -> Response {
+    pages::experiment(&id).map_or_else(not_found, |html| Html(html).into_response())
+}
+async fn result_file(OriginalUri(uri): OriginalUri) -> Response {
+    pages::result_file(uri.path()).map_or_else(not_found, json_response)
+}
+async fn asset(OriginalUri(uri): OriginalUri) -> Response {
+    assets::find(uri.path()).map_or_else(not_found, |(kind, bytes)| {
+        (
+            [
+                (header::CONTENT_TYPE, kind),
+                (header::CACHE_CONTROL, "public, max-age=86400"),
+            ],
+            bytes,
+        )
+            .into_response()
+    })
+}
+fn router() -> Router {
+    let mut app = Router::new()
+        .route("/", get(|| async { Html(pages::home()) }))
+        .route(
+            "/experiments",
+            get(|| async { Html(pages::experiments(true)) }),
+        )
+        .route("/experiments/bl-001/run", post(execute))
+        .route("/experiments/{id}", get(experiment))
+        .route("/results", get(|| async { Html(pages::results()) }))
+        .route("/charter", get(|| async { Html(pages::charter()) }))
+        .route("/demo", get(|| async { Html(pages::demo()) }))
+        .route(
+            "/results/index.json",
+            get(|| async { json_response(pages::index_json()) }),
+        )
+        .route("/results/{*file}", get(result_file))
+        .route(
+            pages::SCHEMA_PATH,
+            get(|| async { json_response(pages::SCHEMA) }),
+        )
+        .route(
+            "/robots.txt",
+            get(|| async {
+                (
+                    [(header::CONTENT_TYPE, "text/plain; charset=utf-8")],
+                    pages::ROBOTS,
+                )
+            }),
+        )
+        .route(
+            "/healthz",
+            get(|| async {
+                (
+                    [(header::CONTENT_TYPE, "application/json")],
+                    "{\"status\":\"ok\"}",
+                )
+            }),
+        )
+        .route(
+            bundu_site::CSS_PATH,
+            get(|| async {
+                (
+                    [
+                        (header::CONTENT_TYPE, "text/css; charset=utf-8"),
+                        (header::ETAG, bundu_site::CSS_ETAG),
+                    ],
+                    bundu_site::CSS,
+                )
+            }),
+        );
+    for (path, _, _) in assets::FILES {
+        app = app.route(path, get(asset));
+    }
+    app.fallback(|| async { not_found() })
+        .layer(middleware::from_fn(log_request))
 }
 async fn log_request(request: Request, next: Next) -> Response {
     let start = std::time::Instant::now();
@@ -135,26 +165,7 @@ async fn log_request(request: Request, next: Next) -> Response {
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let app = Router::new()
-        .merge(public::router())
-        .route("/", get(home))
-        .route("/experiments", get(experiments))
-        .route("/experiments/bl-001/run", post(execute))
-        .route(
-            "/healthz",
-            get(|| async {
-                (
-                    [(header::CONTENT_TYPE, "application/json")],
-                    "{\"status\":\"ok\"}",
-                )
-            }),
-        )
-        .route(
-            bundu_site::CSS_PATH,
-            get(|| async { ([(header::CONTENT_TYPE, "text/css")], bundu_site::CSS) }),
-        )
-        .fallback(|| async { (StatusCode::NOT_FOUND, "Not found").into_response() })
-        .layer(middleware::from_fn(log_request));
+    let app = router();
     let listener = tokio::net::TcpListener::bind(
         std::env::var("LISTEN_ADDR").unwrap_or_else(|_| "0.0.0.0:8080".into()),
     )
