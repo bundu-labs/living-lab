@@ -8,7 +8,7 @@
     "prebuild": "node scripts/sync-results.mjs",
     "dev": "node scripts/sync-results.mjs && astro dev",
     "build": "astro build",
-    "check": "astro check",
+    "check": "astro sync && tsc --noEmit --runExternalCode",
     "deploy": "wrangler deploy"
   },
   "dependencies": {
@@ -18,8 +18,13 @@
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "typescript": "^6.0.3",
+    "@astrojs/ts-content-mapper": "^0.2.1",
+    "typescript": "^7.1.2",
     "wrangler": "^4.176.0"
+  },
+  "overrides": {
+    "@astrojs/astro2tsx": {
+      "@emnapi/runtime": "2.0.0-beta.3"
+    }
   }
 }

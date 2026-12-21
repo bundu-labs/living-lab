@@ -31,7 +31,7 @@ jobs:
           package-manager-cache: false
       - run: npm ci --no-audit --no-fund
       - run: npm audit --omit=dev --audit-level=high
-      - run: npx astro check
+      - run: npm run check
       - run: npm run build
       - name: The built site carries the results and the schema
         run: |
