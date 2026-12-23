@@ -8,18 +8,23 @@
     "prebuild": "node scripts/sync-results.mjs",
     "dev": "node scripts/sync-results.mjs && astro dev",
     "build": "astro build",
-    "check": "astro check",
+    "check": "astro sync && tsc --noEmit --runExternalCode",
     "deploy": "wrangler deploy"
   },
   "dependencies": {
     "@bundu/ui": ">=0.17.0",
     "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.4.14",
+    "astro": "^7.5.2",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "typescript": "^6.0.3",
-    "wrangler": "^4.87.0"
+    "@astrojs/ts-content-mapper": "^0.2.1",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.176.0"
+  },
+  "overrides": {
+    "@astrojs/astro2tsx": {
+      "@emnapi/runtime": "2.0.0-beta.3"
+    }
   }
 }
