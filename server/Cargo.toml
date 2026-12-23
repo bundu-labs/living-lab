@@ -9,7 +9,9 @@ license = "Apache-2.0"
 [workspace]
 
 [dependencies]
-bundu-site = { git = "https://github.com/bundu-labs/bundu-standards", rev = "f88b1b41b32e6ea89eb173730f6a9e00e00bf234" }
+# The frame the Bundu technical sites share: Mzizi's Rust docs shell, the stylesheet and the page
+# audit. Pinned to bundu-standards main at the merge of PR 194, which uses mzizi-roots 0.14.0.
+bundu-site = { git = "https://github.com/bundu-labs/bundu-standards", rev = "ad16f147693039af91a36b9f0fe9489ed3d02f4e" }
 axum = "0.8"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
 serde_json = "1.0.157"

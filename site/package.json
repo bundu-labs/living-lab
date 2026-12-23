@@ -25,6 +25,11 @@
   "overrides": {
     "@astrojs/astro2tsx": {
       "@emnapi/runtime": "2.0.0-beta.3"
-    }
+    },
+    "svgo": {
+      "css-select": "^7.0.0"
+    },
+    "domutils": "^4.1.2",
+    "css-what": "^8.1.0"
   }
 }

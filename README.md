@@ -15,4 +15,10 @@ Every experiment has a tracking issue; results are published whatever they show.
 
 The interactive two-browser demo is not live yet (see issue #5).
 
+## The site, in Rust
+
+Every page of lab.bundu.org is rendered in Rust (`server/src/pages.rs`), framed in Mzizi's docs shell through `bundu-site`, the frame standards.bundu.org and vocab.bundu.org share: the vertical mineral strip, the Bundu mark, a sidebar of the laboratory and its register, and a footer with the keyboard help. `server/` serves them natively (axum, the container in `Dockerfile`) and runs BL-001 on request.
+
+The Astro site in `site/` still serves lab.bundu.org until the native server passes its checks and lab.bundu.org is cut over to it (issue #22).
+
 The workspace is pinned to Rust 1.100.0. No experiment is considered passed without recorded evidence.
