@@ -9,5 +9,11 @@
   "routes": [{ "pattern": "lab.bundu.org", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false,
-  "observability": { "enabled": true },
+  "observability": {
+    "enabled": true,
+    // Addresses can carry sign-in codes, so records keep none of their query.
+    "redact_query_string": true,
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 },
+    "issues": { "enabled": true },
+  },
 }
