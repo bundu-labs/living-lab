@@ -1,10 +1,9 @@
 # BL-002: the upstream browser suite, run many times against pinned revisions.
-# It starts only when the plan changes on a test branch, or by hand: 240 browser
-# runs are not a pull request check. It publishes nothing; reports are artifacts.
+# It starts only when the plan changes on a test branch: 240 browser runs are not a
+# pull request check. It publishes nothing; reports are artifacts.
 name: BL-002
 
 on:
-  workflow_dispatch:
   push:
     branches: ['test/**']
     paths: [experiments/BL-002/plan.json]
@@ -34,8 +33,11 @@ jobs:
         working-directory: experiments/BL-002
         run: |
           echo "pins=$(jq -c '[.pins | to_entries[] | {pin: .key} + .value]' plan.json)" >>"$GITHUB_OUTPUT"
-          echo "shards=$(jq -c '.runs_per_shard as $n | .pins as $p | [.cells[] as $c | range(0; $c.runs; $n) as $f
-            | {pin: $c.pin, browser: $c.browser, first: $f, runs: ([$n, $c.runs - $f] | min), siafudb: $p[$c.pin].siafudb}]' plan.json)" >>"$GITHUB_OUTPUT"
+          shards='.runs_per_shard as $n | .pins as $p
+            | [.cells[] as $c | range(0; $c.runs; $n) as $f
+            | {pin: $c.pin, browser: $c.browser, first: $f, runs: ([$n, $c.runs - $f] | min),
+               siafudb: $p[$c.pin].siafudb}]'
+          echo "shards=$(jq -c "$shards" plan.json)" >>"$GITHUB_OUTPUT"
       - name: Build the runner
         run: cargo build --locked -p bl-002
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -192,7 +194,8 @@ jobs:
             for d in all/reports-"$pin"-"$browser"-*; do [ -d "$d" ] && cp -r "$d" "cell/$pin-$browser/"; done
             all/runner/bl-002 summarise "cell/$pin-$browser" "$runs" >"summary/$pin-$browser.json"
             cat all/reports-"$pin"-"$browser"-*/environment.txt | sort | uniq -c >"summary/$pin-$browser.environment.txt" || true
-            echo "== $pin $browser"; jq -c '{planned_runs, completed_runs, incomplete_runs, runs_with_a_failure, failure_rate_95, tests_per_run, skipped_tests, failed: [.failures[] | {run, test}]}' "summary/$pin-$browser.json"
+            echo "== $pin $browser"
+            jq -c 'del(.timings) | .failures |= map({run, test})' "summary/$pin-$browser.json"
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

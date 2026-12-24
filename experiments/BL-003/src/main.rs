@@ -337,7 +337,9 @@ fn undecided(key: &SigningKey) -> Value {
 fn main() -> Fallible<()> {
     // A fixed test key: synthetic data, never a person's.
     let key = SigningKey::from_bytes(&[7; 32]);
-    let dir = std::env::temp_dir().join(format!("bl-003-{}", std::process::id()));
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("target/bl-003-work");
+    // Left over from a run that stopped halfway, if it exists at all.
+    let _ = fs::remove_dir_all(&dir);
     fs::create_dir_all(&dir)?;
     let all = cells(&key)?;
     let property = as_a_property(&dir, &all, &key)?;

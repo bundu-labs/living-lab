@@ -1,0 +1,75 @@
+# BL-008: OpenNTL and plain HTTP over emulated poor links, in a network namespace.
+# A finding is a result, not a failed build: a job fails only when it could not run.
+name: BL-008
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['experiments/BL-008/**', .github/workflows/bl-008.yml]
+
+concurrency:
+  group: bl-008-${{ github.ref }}
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: '0'
+
+jobs:
+  build:
+    name: bl-008 / build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup show active-toolchain
+      - working-directory: experiments/BL-008
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --release -- -D warnings
+          cargo build --locked --release
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bl-008
+          path: experiments/BL-008/target/release/bl-008
+
+  run:
+    name: bl-008 / ${{ matrix.link }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        link: [clean, 3g, 2g, harsh, blackout, reset]
+    env:
+      LINK: ${{ matrix.link }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bl-008
+      - name: A network namespace whose loopback behaves like a network card
+        run: |
+          sudo modprobe sch_netem || { sudo apt-get update -q; sudo apt-get install -yq "linux-modules-extra-$(uname -r)"; sudo modprobe sch_netem; }
+          sudo ip netns add lab
+          sudo ip netns exec lab ip link set lo up mtu 1500
+          sudo ip netns exec lab ethtool -K lo tso off gso off gro off
+          sudo ip netns exec lab sh -c 'tc qdisc add dev lo root netem delay 100ms; ping -c 3 127.0.0.1; tc qdisc del dev lo root'
+      - name: Run it
+        run: |
+          mkdir -p record; chmod +x bl-008
+          sudo ip netns exec lab ./bl-008 "$LINK" 5 | tee "record/$LINK.json"
+          {
+            . /etc/os-release; echo "os: $PRETTY_NAME"; echo "kernel: $(uname -r)"
+            echo "arch: $(uname -m)"; echo "cpu: $(nproc) x $(lscpu | sed -n 's/^Model name: *//p')"
+            sudo ip netns exec lab tc -V; iptables --version
+          } | tee "record/$LINK.environment.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: record-${{ matrix.link }}
+          path: record
