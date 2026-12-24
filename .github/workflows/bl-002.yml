@@ -33,6 +33,8 @@ jobs:
         working-directory: experiments/BL-002
         run: |
           echo "pins=$(jq -c '[.pins | to_entries[] | {pin: .key} + .value]' plan.json)" >>"$GITHUB_OUTPUT"
+          # jq's own variables, not the shell's.
+          # shellcheck disable=SC2016
           shards='.runs_per_shard as $n | .pins as $p
             | [.cells[] as $c | range(0; $c.runs; $n) as $f
             | {pin: $c.pin, browser: $c.browser, first: $f, runs: ([$n, $c.runs - $f] | min),

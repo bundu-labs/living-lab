@@ -1,0 +1,21 @@
+# Temporary: print the summaries of a finished BL-002 run so they can be committed as evidence.
+name: BL-002 evidence
+on:
+  push:
+    branches: ['test/**']
+    paths: [.github/workflows/bl-002-evidence.yml]
+permissions:
+  actions: read
+jobs:
+  print:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: summary
+          run-id: 51475998318
+          github-token: ${{ github.token }}
+      - run: |
+          for f in *.json; do echo "FILE $f"; cat "$f"; done
+          for f in *.txt; do echo "FILE $f"; cat "$f"; done
