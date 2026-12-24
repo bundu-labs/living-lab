@@ -60,10 +60,7 @@
       "same_hash": false
     },
     "two_whole_numbers_beyond_2_to_the_53": {
-      "numbers": [
-        "9007199254740992",
-        "9007199254740993"
-      ],
+      "numbers": ["9007199254740992", "9007199254740993"],
       "same_hash": true
     }
   }

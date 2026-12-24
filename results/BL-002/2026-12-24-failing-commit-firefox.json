@@ -42,7 +42,7 @@
       "kind": "artifact",
       "location": "experiments/BL-002/evidence/failing-commit-firefox.json",
       "description": "Counts, every failure with its message, and timings.",
-      "sha256": "a3020e33255be13d1f31a183fa3063519961e22f0e670bb363b5146988705e78"
+      "sha256": "86c39b85281bd23ca140fec359884a185040f4bd28dbc626d60268834e91180d"
     },
     {
       "kind": "artifact",

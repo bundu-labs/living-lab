@@ -40,7 +40,7 @@
       "kind": "artifact",
       "location": "experiments/BL-003/evidence/record.json",
       "description": "The record the program printed.",
-      "sha256": "5678b4c63f7b20f3185dcf6845beb8898e01c30231fd66cfb6af40230b0e3e3a"
+      "sha256": "4c130b6367c3baeccb06e6c97eab173c22bfea5d983989552a97df3671632094"
     }
   ],
   "limitations": [

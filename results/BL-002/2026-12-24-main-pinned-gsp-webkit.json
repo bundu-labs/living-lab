@@ -42,7 +42,7 @@
       "kind": "artifact",
       "location": "experiments/BL-002/evidence/main-pinned-gsp-webkit.json",
       "description": "Counts, every failure with its message, and timings.",
-      "sha256": "95a8324f68eb8decf5455c6be90d88ca8991c565233da896ec4d461b4fdddb73"
+      "sha256": "894df1d22c5d5a83c551e27a7e1777325446ace28afca486b6c86228c597f294"
     },
     {
       "kind": "artifact",

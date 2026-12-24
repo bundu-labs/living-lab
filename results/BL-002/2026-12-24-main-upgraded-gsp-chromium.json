@@ -42,7 +42,7 @@
       "kind": "artifact",
       "location": "experiments/BL-002/evidence/main-upgraded-gsp-chromium.json",
       "description": "Counts, every failure with its message, and timings.",
-      "sha256": "0fcd5f15c71a1194529887f395aa7deec584a5a872378539d371a2d1e2ace5df"
+      "sha256": "998f60e80afd0a391f5d335350976ced3a85b0f3cad06dfda7fbf767110663dd"
     },
     {
       "kind": "artifact",

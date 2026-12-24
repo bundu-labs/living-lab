@@ -46,19 +46,19 @@
       "kind": "artifact",
       "location": "experiments/BL-002/evidence/failing-commit-firefox.json",
       "description": "60 runs of the failing commit, with timings.",
-      "sha256": "a3020e33255be13d1f31a183fa3063519961e22f0e670bb363b5146988705e78"
+      "sha256": "86c39b85281bd23ca140fec359884a185040f4bd28dbc626d60268834e91180d"
     },
     {
       "kind": "artifact",
       "location": "experiments/BL-002/evidence/main-pinned-gsp-firefox.json",
       "description": "30 runs of main with the pinned GSP.",
-      "sha256": "c6bac51de16a90ed4203a1244700ead27e7e28083448b2e362854b86adb4aa01"
+      "sha256": "aaf235beb10cb8e25f80916db14178d971a881647d3e39886165515615c5a523"
     },
     {
       "kind": "artifact",
       "location": "experiments/BL-002/evidence/main-upgraded-gsp-firefox.json",
       "description": "30 runs of main with the upgraded GSP.",
-      "sha256": "b1b3008a2cc711e3b951f26a5643b77dbfa6e55585d502233c4cb5c10796fc10"
+      "sha256": "fccac7a1ada0fdd8c81f07ca60ef2de02c492f3ae83e5b40f4f2e178029597fb"
     },
     {
       "kind": "issue",
@@ -71,8 +71,6 @@
     "The original run executed two more test files before and after this one; these runs executed only the sync suite.",
     "GitHub-hosted machines differ from day to day, and the load on the machine that failed is not known."
   ],
-  "supersedes": [
-    "BL-001-2026-12-06-firefox-rejoin-assessment"
-  ],
+  "supersedes": ["BL-001-2026-12-06-firefox-rejoin-assessment"],
   "synthetic_data_only": true
 }
