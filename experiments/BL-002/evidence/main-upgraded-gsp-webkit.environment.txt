@@ -1,0 +1,14 @@
+      3 78caa447363af9fa99f97ee8dc8b13ba0bda5c420a5419a77f2ff03cf1de2647  gsp-relay
+      3 Version 1.66.0
+      3 arch: x86_64
+      3 b7ab998c2374d30bf7e4d184e89818541aac9f69a08aabf62cb58e575abfdc4a  web/dist/wasm/siafudb_wasm_bg.wasm
+      1 cpu: 4 x AMD EPYC 7763 64-Core Processor
+      1 cpu: 4 x AMD EPYC 9V74 80-Core Processor
+      1 cpu: 4 x Intel(R) Xeon(R) 6973P-C
+      3 ffmpeg-1013
+      3 os: Ubuntu 26.04.1 LTS
+      3 rustc 1.100.1 (20ddd0171 2026-11-25)
+      3 v24.24.0
+      3 vitest/5.1.2 linux-x64 node-v24.24.0
+      3 webkit-2405
+Cleaning up orphan processes

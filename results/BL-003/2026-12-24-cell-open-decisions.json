@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "BL-003",
+  "run_id": "BL-003-2026-12-24-cell-open-decisions",
+  "title": "Two cases the Cell draft has not decided",
+  "run_at": "2026-12-24T00:54:51Z",
+  "status": "inconclusive",
+  "source_revisions": [
+    {
+      "repository": "siafuDB/cell",
+      "revision": "c0e301be9b4623c8e5d0526cc1da210373e10b14",
+      "description": "siafudb-cell 0.2.0, the draft 0.1.0 validator"
+    },
+    {
+      "repository": "bundu-labs/living-lab",
+      "revision": "ef977718471796cf818c74ebcb7eb281c1caa932",
+      "description": "the experiment, as run"
+    }
+  ],
+  "environment": {
+    "os": "Ubuntu 26.04.1 LTS (GitHub-hosted ubuntu-latest)",
+    "arch": "x86_64",
+    "toolchain": "rustc 1.100.0"
+  },
+  "methodology": "Sealed two cells that differ only in how the same name is encoded (Zoë with one character, and with a letter and a combining mark), and hashed two cells that differ only in one whole number beyond 2^53. SPEC.md lists both as decisions still to be made, so no outcome was expected.",
+  "expected": "None: the draft defines no right answer.",
+  "observed": "Both spellings of the name are accepted as valid and give different hashes, so the same person's record can look like two. The numbers 9007199254740992 and 9007199254740993 give the same hash, so one can stand in for the other unnoticed.",
+  "evidence": [
+    {
+      "kind": "ci-run",
+      "location": "https://github.com/bundu-labs/living-lab/actions/runs/51477444065",
+      "description": "Job \"experiment / BL-003\": the program built and run at the pinned revisions."
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-003/evidence/record.json",
+      "description": "The record the program printed.",
+      "sha256": "5678b4c63f7b20f3185dcf6845beb8898e01c30231fd66cfb6af40230b0e3e3a"
+    }
+  ],
+  "limitations": [
+    "The Cell specification is a proposed draft; this describes the draft and its prototype, not an adopted standard.",
+    "Two examples, chosen because the draft's own stress test names them."
+  ],
+  "synthetic_data_only": true
+}

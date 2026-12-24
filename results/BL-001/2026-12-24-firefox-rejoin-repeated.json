@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "BL-001",
+  "run_id": "BL-001-2026-12-24-firefox-rejoin-repeated",
+  "title": "Firefox rejoin timeout: did not come back in 120 Firefox runs",
+  "run_at": "2026-12-24T00:45:38Z",
+  "status": "inconclusive",
+  "source_revisions": [
+    {
+      "repository": "siafuDB/siafudb",
+      "revision": "9beee82c4d7b7fd13e4260d2c040fe0590dc35be",
+      "description": "the commit that failed once: 60 Firefox runs"
+    },
+    {
+      "repository": "siafuDB/siafudb",
+      "revision": "79775a5df1afa345221b9dccead12e6c5a2d4069",
+      "description": "main on 2026-12-24: 60 Firefox runs"
+    },
+    {
+      "repository": "siafuDB/siafudb-gsp",
+      "revision": "5455b11f86ddcf27c4bc4b618176a20578b4b726",
+      "description": "the pinned GSP: 90 of the Firefox runs"
+    },
+    {
+      "repository": "siafuDB/siafudb-gsp",
+      "revision": "a01ba1a3546833afcbed4a00694406f6a9757574",
+      "description": "the upgraded GSP: 30 of the Firefox runs"
+    }
+  ],
+  "environment": {
+    "os": "Ubuntu 26.04.1 LTS (GitHub-hosted ubuntu-latest)",
+    "arch": "x86_64",
+    "toolchain": "rustc 1.100.1; Node v24.24.0; vitest 5.1.0 and 5.1.2",
+    "browser": "Firefox (playwright builds 1572 and 1586, headless)"
+  },
+  "methodology": "Took the rejoin test out of the BL-002 runs: the test that timed out once in CI on 2026-12-05 (BL-001-2026-12-05-firefox-rejoin-attempt1), run again on the same commit, the same pins and the same browser build, and then on current siafudb with the pinned and the upgraded GSP. The two GSP revisions were also compared.",
+  "expected": "If the timeout is a repeatable fault, it comes back in some of the runs.",
+  "observed": "The rejoin test passed in all 60 runs of the commit that had failed, and in all 60 Firefox runs of current siafudb; it also passed in all 120 Chromium and WebKit runs. On the failing commit it took at most 8.7 s, against the 37 s of the failure. A failure rate of up to 6.0% on that commit, or 3.1% over the 120 Firefox runs, would still fit (95% Wilson interval), so the single failure is not contradicted. The pinned and the upgraded GSP have the same protocol and relay source and gave the same relay binary, byte for byte, so upgrading cannot have fixed or changed anything here.",
+  "evidence": [
+    {
+      "kind": "ci-run",
+      "location": "https://github.com/bundu-labs/living-lab/actions/runs/51475998318",
+      "description": "The BL-002 workflow run the counts come from."
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-002/evidence/failing-commit-firefox.json",
+      "description": "60 runs of the failing commit, with timings.",
+      "sha256": "a3020e33255be13d1f31a183fa3063519961e22f0e670bb363b5146988705e78"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-002/evidence/main-pinned-gsp-firefox.json",
+      "description": "30 runs of main with the pinned GSP.",
+      "sha256": "c6bac51de16a90ed4203a1244700ead27e7e28083448b2e362854b86adb4aa01"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-002/evidence/main-upgraded-gsp-firefox.json",
+      "description": "30 runs of main with the upgraded GSP.",
+      "sha256": "b1b3008a2cc711e3b951f26a5643b77dbfa6e55585d502233c4cb5c10796fc10"
+    },
+    {
+      "kind": "issue",
+      "location": "https://github.com/siafuDB/siafudb/issues/73",
+      "description": "The open investigation."
+    }
+  ],
+  "limitations": [
+    "Not coming back is not an explanation: the cause of the failure on 2026-12-05 is still unknown.",
+    "The original run executed two more test files before and after this one; these runs executed only the sync suite.",
+    "GitHub-hosted machines differ from day to day, and the load on the machine that failed is not known."
+  ],
+  "supersedes": [
+    "BL-001-2026-12-06-firefox-rejoin-assessment"
+  ],
+  "synthetic_data_only": true
+}

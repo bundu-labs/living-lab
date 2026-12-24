@@ -1,0 +1,70 @@
+{
+  "experiment": "BL-003",
+  "cells": 212,
+  "1_as_a_property": {
+    "check": "as a node property: file, database, reopened, snapshot, file",
+    "cases": 1272,
+    "held": 1272,
+    "broke": 0,
+    "first_broken": []
+  },
+  "2_as_a_document": {
+    "check": "through the document call (doc_insert)",
+    "cases": 212,
+    "held": 0,
+    "broke": 212,
+    "first_broken": [
+      "note-0000: query error: invalid identifier: \"@context\"",
+      "note-0001: query error: invalid identifier: \"@context\"",
+      "note-0002: query error: invalid identifier: \"@context\"",
+      "note-0003: query error: invalid identifier: \"@context\"",
+      "note-0004: query error: invalid identifier: \"@context\""
+    ]
+  },
+  "2_control": {
+    "control_document_accepted": true
+  },
+  "3_damage": [
+    {
+      "check": "cut at every length",
+      "cases": 509,
+      "held": 509,
+      "broke": 0,
+      "first_broken": []
+    },
+    {
+      "check": "every single bit flipped",
+      "cases": 4072,
+      "held": 3748,
+      "broke": 324,
+      "first_broken": [
+        "byte 347 bit 0 accepted, near: ER0rLMIBjxl0\",\"proof\":{\"uype\":\"DataInteg",
+        "byte 347 bit 1 accepted, near: ER0rLMIBjxl0\",\"proof\":{\"vype\":\"DataInteg",
+        "byte 347 bit 2 accepted, near: ER0rLMIBjxl0\",\"proof\":{\"pype\":\"DataInteg",
+        "byte 347 bit 3 accepted, near: ER0rLMIBjxl0\",\"proof\":{\"|ype\":\"DataInteg",
+        "byte 347 bit 4 accepted, near: ER0rLMIBjxl0\",\"proof\":{\"dype\":\"DataInteg"
+      ]
+    }
+  ],
+  "3_what_the_accepted_changes_touch": {
+    "facts_or_words_changed": 0,
+    "member_changed_or_renamed": {
+      "proof.cryptosuite": 166,
+      "proof.proofValue": 7,
+      "proof.type": 151
+    }
+  },
+  "4_undecided": {
+    "same_name_in_two_unicode_forms": {
+      "both_valid": true,
+      "same_hash": false
+    },
+    "two_whole_numbers_beyond_2_to_the_53": {
+      "numbers": [
+        "9007199254740992",
+        "9007199254740993"
+      ],
+      "same_hash": true
+    }
+  }
+}

@@ -10,8 +10,11 @@ Public home: <https://lab.bundu.org>. Results are machine-readable JSON under `r
 
 Every experiment has a tracking issue; results are published whatever they show.
 
-- BL-001: [offline convergence and restart](experiments/BL-001/README.md). Published: native replica positive, Firefox failure recorded negative and assessed inconclusive.
-- BL-002 to BL-009: specified in issues #10 to #17 (real browser sync, Cell, post-quantum, lifecycle, Memory, Honeycomb, OpenNTL, Mzizi). No results until they have run.
+- BL-001: [offline convergence and restart](experiments/BL-001/README.md). Published: native replica positive; one Firefox failure, recorded negative, that has not come back in 120 more runs, assessed inconclusive.
+- BL-002: [real browser synchronisation](experiments/BL-002/README.md). 240 runs of the upstream browser suite.
+- BL-003: [Cell persistence and portability](experiments/BL-003/README.md). A synthetic Cell between a file and a SiafuDB row.
+- BL-004: [post-quantum encryption and integrity](experiments/BL-004/README.md). Round trips, damage and downgrades.
+- BL-005 to BL-009: specified in issues #13 to #17. No results until they have run.
 
 The interactive two-browser demo is not live yet (see issue #5).
 

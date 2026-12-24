@@ -1,0 +1,105 @@
+{
+  "checks": [
+    {
+      "broke": 0,
+      "cases": 84,
+      "check": "round trips",
+      "first_broken": [],
+      "held": 84
+    },
+    {
+      "broke": 0,
+      "cases": 19205,
+      "check": "single-bit damage",
+      "first_broken": [],
+      "held": 19205
+    },
+    {
+      "broke": 0,
+      "cases": 1969,
+      "check": "truncation",
+      "first_broken": [],
+      "held": 1969
+    },
+    {
+      "broke": 0,
+      "cases": 8,
+      "check": "rearranged files",
+      "first_broken": [],
+      "held": 8
+    },
+    {
+      "broke": 0,
+      "cases": 7,
+      "check": "downgrade",
+      "first_broken": [],
+      "held": 7
+    }
+  ],
+  "every_check_held": true,
+  "experiment": "BL-004",
+  "measurements": {
+    "overhead": [
+      {
+        "hybrid_extra_bytes": 1659,
+        "payload_bytes": 0,
+        "x25519_extra_bytes": 200
+      },
+      {
+        "hybrid_extra_bytes": 1659,
+        "payload_bytes": 160,
+        "x25519_extra_bytes": 200
+      },
+      {
+        "hybrid_extra_bytes": 1659,
+        "payload_bytes": 1000,
+        "x25519_extra_bytes": 200
+      },
+      {
+        "hybrid_extra_bytes": 1659,
+        "payload_bytes": 10000,
+        "x25519_extra_bytes": 200
+      },
+      {
+        "hybrid_extra_bytes": 1659,
+        "payload_bytes": 65536,
+        "x25519_extra_bytes": 200
+      },
+      {
+        "hybrid_extra_bytes": 1899,
+        "payload_bytes": 1048576,
+        "x25519_extra_bytes": 440
+      }
+    ],
+    "time": [
+      {
+        "decrypt_median_us": 117,
+        "encrypt_median_us": 61,
+        "kind": "hybrid",
+        "payload_bytes": 1000,
+        "rounds": 200
+      },
+      {
+        "decrypt_median_us": 72,
+        "encrypt_median_us": 72,
+        "kind": "x25519",
+        "payload_bytes": 1000,
+        "rounds": 200
+      },
+      {
+        "decrypt_median_us": 17040,
+        "encrypt_median_us": 16908,
+        "kind": "hybrid",
+        "payload_bytes": 16777216,
+        "rounds": 7
+      },
+      {
+        "decrypt_median_us": 16704,
+        "encrypt_median_us": 16693,
+        "kind": "x25519",
+        "payload_bytes": 16777216,
+        "rounds": 7
+      }
+    ]
+  }
+}

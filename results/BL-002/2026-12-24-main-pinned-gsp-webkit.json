@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "BL-002",
+  "run_id": "BL-002-2026-12-24-main-pinned-gsp-webkit",
+  "title": "WebKit, siafudb main on 2026-12-24 with the GSP it pins: all 30 runs passed",
+  "run_at": "2026-12-24T00:45:38Z",
+  "status": "positive",
+  "source_revisions": [
+    {
+      "repository": "siafuDB/siafudb",
+      "revision": "79775a5df1afa345221b9dccead12e6c5a2d4069",
+      "description": "packages/siafudb-web and its suite sync.e2e.ts, unmodified; siafudb main on 2026-12-24 with the GSP it pins"
+    },
+    {
+      "repository": "siafuDB/siafudb-gsp",
+      "revision": "5455b11f86ddcf27c4bc4b618176a20578b4b726",
+      "description": "gsp-sync and gsp-wire in the web build, and the gsp-relay binary"
+    },
+    {
+      "repository": "bundu-labs/living-lab",
+      "revision": "a391224f160e5438153cfe97387b6a988e73f645",
+      "description": "the runner and workflow, as run"
+    }
+  ],
+  "environment": {
+    "os": "Ubuntu 26.04.1 LTS (GitHub-hosted ubuntu-latest)",
+    "arch": "x86_64",
+    "toolchain": "rustc 1.100.1; Node v24.24.0; vitest 5.1.2",
+    "browser": "WebKit (playwright 1.66.0, build 2405, headless)",
+    "notes": "4 virtual CPUs; ten runs to a machine."
+  },
+  "methodology": "30 runs of the upstream suite packages/siafudb-web/test/e2e/sync.e2e.ts (15 tests), each in a fresh process with a new relay, browser and storage. No retries, no changed timeouts, no run left out. The rule for the status was fixed in experiments/BL-002/README.md before the first run: one failing test in one run makes the result negative unless the failure is shown to come from the harness.",
+  "expected": "All 15 tests pass in every run.",
+  "observed": "30 of 30 runs completed. Every one of the 15 tests passed in every run. A failure rate between 0% and 11.3% would fit that (95% Wilson interval). The offline scenario took a median of 1.8 s and at most 1.8 s, of which about 1.5 s is a fixed wait in the test. The rejoin test of siafudb#73 passed 30 of 30 times.",
+  "evidence": [
+    {
+      "kind": "ci-run",
+      "location": "https://github.com/bundu-labs/living-lab/actions/runs/51475998318",
+      "description": "The workflow run: jobs \"bl-002 / main-pinned-gsp webkit from ...\" and the per-run reports as artifacts."
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-002/evidence/main-pinned-gsp-webkit.json",
+      "description": "Counts, every failure with its message, and timings.",
+      "sha256": "95a8324f68eb8decf5455c6be90d88ca8991c565233da896ec4d461b4fdddb73"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-002/evidence/main-pinned-gsp-webkit.environment.txt",
+      "description": "Machines, versions and hashes of what was built; the number is how many machines reported the line.",
+      "sha256": "32604a3f298cc1dd1343147b3b6359a6c86fdd026eab88ee3a159760297e36e2"
+    }
+  ],
+  "limitations": [
+    "Passing every time bounds the failure rate; it does not show that it is zero. The same suite failed in other cells of this experiment.",
+    "Two contexts of one browser on one machine over loopback; 'offline' is Playwright's emulation, not a real radio link.",
+    "Playwright's headless builds on x86_64 Linux: no phone, no Safari, no branded browser.",
+    "One suite of scripted scenarios with a handful of records."
+  ],
+  "synthetic_data_only": true
+}
