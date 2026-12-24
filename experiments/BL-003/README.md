@@ -47,3 +47,7 @@ defines no right answer.
 - No crash or power loss is simulated; the database is closed normally.
 - There is no Cell adapter in the pinned SiafuDB. Question 1 stores the text of the
   cell as one property, as the draft describes; its fields cannot be queried there.
+
+**Changed after the first run.** The first run (commit `d498f7f`) found single-bit
+changes that still pass the check. The program was then extended to say which part of
+the cell those changes touch. No check, case or expectation was altered.

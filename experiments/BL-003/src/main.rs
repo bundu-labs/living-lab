@@ -2,12 +2,13 @@
 //! `siafudb-cell` and `siafudb-core`. Runs every check, never stops at a failure,
 //! prints one JSON record.
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
 use serde_json::{Map, Value, json};
 use siafudb_cell::{
-    SigningKey, canonicalize, hash, parse, seal, stringify, validate, verify_proof,
+    SigningKey, canonicalize, content, hash, parse, seal, stringify, validate, verify_proof,
 };
 use siafudb_core::SiafuDB;
 
@@ -42,7 +43,7 @@ impl Check {
             "cases": self.cases,
             "held": self.cases - self.broke.len(),
             "broke": self.broke.len(),
-            "first_broken": self.broke.iter().take(60).collect::<Vec<_>>(),
+            "first_broken": self.broke.iter().take(5).collect::<Vec<_>>(),
         })
     }
 }
@@ -274,7 +275,7 @@ fn accepted(bytes: &[u8], key: &SigningKey) -> Option<Value> {
 }
 
 /// Question 3: a sealed cell, cut short or with one bit changed.
-fn damage(key: &SigningKey) -> Vec<Check> {
+fn damage(key: &SigningKey) -> (Vec<Check>, Value) {
     let sealed = seal(
         &with(
             &note("damage", "Synthetic", &json!("Written on {{dateCreated}}.")),
@@ -293,12 +294,24 @@ fn damage(key: &SigningKey) -> Vec<Check> {
     }
 
     let mut flips = Check::new("every single bit flipped");
+    let mut content_changed = 0;
+    let mut where_accepted: BTreeMap<String, u32> = BTreeMap::new();
     for pos in 0..whole.len() {
         for bit in 0..8 {
             let mut bad = whole.to_vec();
             bad[pos] ^= 1 << bit;
-            let held = accepted(&bad, key).is_none();
-            flips.case(held, || {
+            let passed = accepted(&bad, key);
+            if let Some(cell) = &passed {
+                // What a reader would now see: the facts and words, or only the envelope?
+                content_changed +=
+                    u32::from(canonicalize(&content(cell)) != canonicalize(&content(&sealed)));
+                for part in ["type", "cryptosuite", "proofValue"] {
+                    if cell["proof"][part] != sealed["proof"][part] {
+                        *where_accepted.entry(format!("proof.{part}")).or_default() += 1;
+                    }
+                }
+            }
+            flips.case(passed.is_none(), || {
                 let from = pos.saturating_sub(24);
                 let to = (pos + 16).min(bad.len());
                 format!(
@@ -308,7 +321,11 @@ fn damage(key: &SigningKey) -> Vec<Check> {
             });
         }
     }
-    vec![cut, flips]
+    let accepted_changes = json!({
+        "facts_or_words_changed": content_changed,
+        "member_changed_or_renamed": where_accepted,
+    });
+    (vec![cut, flips], accepted_changes)
 }
 
 /// Question 4: what the draft leaves open. Recorded, not judged.
@@ -344,7 +361,7 @@ fn main() -> Fallible<()> {
     let all = cells(&key)?;
     let property = as_a_property(&dir, &all, &key)?;
     let (document, control) = as_a_document(&all)?;
-    let damaged = damage(&key);
+    let (damaged, accepted_changes) = damage(&key);
     let record = json!({
         "experiment": "BL-003",
         "cells": all.len(),
@@ -352,6 +369,7 @@ fn main() -> Fallible<()> {
         "2_as_a_document": document.record(),
         "2_control": control,
         "3_damage": damaged.iter().map(Check::record).collect::<Vec<_>>(),
+        "3_what_the_accepted_changes_touch": accepted_changes,
         "4_undecided": undecided(&key),
     });
     fs::remove_dir_all(&dir)?;

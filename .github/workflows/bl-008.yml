@@ -3,8 +3,8 @@
 name: BL-008
 
 on:
-  workflow_dispatch:
-  pull_request:
+  push:
+    branches: ['test/**']
     paths: ['experiments/BL-008/**', .github/workflows/bl-008.yml]
 
 concurrency:
@@ -54,7 +54,11 @@ jobs:
           name: bl-008
       - name: A network namespace whose loopback behaves like a network card
         run: |
-          sudo modprobe sch_netem || { sudo apt-get update -q; sudo apt-get install -yq "linux-modules-extra-$(uname -r)"; sudo modprobe sch_netem; }
+          if ! sudo modprobe sch_netem; then
+            sudo apt-get update -q
+            sudo apt-get install -yq "linux-modules-extra-$(uname -r)"
+            sudo modprobe sch_netem
+          fi
           sudo ip netns add lab
           sudo ip netns exec lab ip link set lo up mtu 1500
           sudo ip netns exec lab ethtool -K lo tso off gso off gro off

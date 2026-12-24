@@ -336,12 +336,10 @@ fn run(arm: &str, link: &Link, repetition: usize) -> Fallible<Value> {
     let end = EVERY * u32::try_from(PAYLOADS)? + PATIENCE;
     let mut next = payloads.into_iter();
     while started.elapsed() < end && arrivals.count() < PAYLOADS {
-        if created.len() < PAYLOADS && started.elapsed() >= EVERY * u32::try_from(created.len())? {
-            if let Some(payload) = next.next() {
-                let index = created.len();
-                created.push(Instant::now());
-                hand(index, payload);
-            }
+        let due = started.elapsed() >= EVERY * u32::try_from(created.len())?;
+        if due && let Some(payload) = next.next() {
+            created.push(Instant::now());
+            hand(created.len() - 1, payload);
         }
         if let Some((kind, from, to)) = interruption {
             let now = started.elapsed().as_secs();
@@ -387,6 +385,8 @@ fn run(arm: &str, link: &Link, repetition: usize) -> Fallible<Value> {
 }
 
 fn main() -> Fallible<()> {
+    // Arguments only select a link and a count; nothing here is a security decision.
+    // nosemgrep: rust.lang.security.args-os.args-os
     let args: Vec<String> = std::env::args_os()
         .skip(1)
         .map(|a| a.to_string_lossy().into_owned())
