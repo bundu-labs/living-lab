@@ -55,6 +55,25 @@ ships:
 
 `ntl-redial` is reported beside them and decides nothing.
 
+**A second run, with OpenNTL's default delivery class.** Written while the first run was
+going and before any of its records had been read. `ntl` asks for acknowledged delivery,
+which is what a careful sender would choose. Reading the receiver's code again
+(`Node::receive` in `ntl-core`) shows that an acknowledged signal which its activation gate
+lets through at once is refused with `no_route` when the receiver has no further peer to
+pass it to. With two nodes that is always so, and it can happen on a perfect link. The
+first run then measures that rule as well as the link.
+
+So the first run stands and is reported as it came out, and a second one, five
+repetitions of every arm on the same links, separates the two:
+
+- `http`: as before;
+- `ntl-best-effort`: the runtime as it ships, with signals in its default class;
+- `ntl-best-effort-redial`: the same, and the application dials again.
+
+The same rule decides two more results, about `ntl-best-effort`. Best effort promises
+nothing, so what it loses on an interrupted link is not a broken promise; it is still
+what an application would lose.
+
 **Limitations known in advance.**
 
 - Emulated links on one machine. Real radio links lose packets in bursts and change speed.

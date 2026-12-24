@@ -1,7 +1,7 @@
 //! BL-008: OpenNTL and plain HTTP/1.1 over the same emulated poor links.
 //! Run as root inside a network namespace; see `.github/workflows/bl-008.yml`.
 //!
-//! Usage: bl-008 <link> <repetitions>
+//! Usage: bl-008 <link> <repetition> <arm>...
 
 use std::collections::BTreeMap;
 use std::io::{BufRead, BufReader, Read, Write};
@@ -23,6 +23,13 @@ type Fallible<T> = Result<T, Box<dyn std::error::Error>>;
 const PAYLOADS: usize = 100;
 const EVERY: Duration = Duration::from_millis(500);
 const PATIENCE: Duration = Duration::from_secs(180);
+const ARMS: [&str; 5] = [
+    "http",
+    "ntl",
+    "ntl-redial",
+    "ntl-best-effort",
+    "ntl-best-effort-redial",
+];
 
 /// A link: the netem arguments, and an interruption as (kind, from second, to second).
 struct Link {
@@ -221,13 +228,15 @@ fn node() -> Fallible<(Runtime, tokio::sync::mpsc::Receiver<Event>)> {
 fn ntl(
     tokio: &tokio::runtime::Runtime,
     arrivals: Arc<Arrivals>,
-    redial: bool,
+    arm: &str,
     notes: Arc<Mutex<BTreeMap<String, u64>>>,
 ) -> Fallible<Hand> {
     let count = move |what: &str| {
         let mut notes = notes.lock().unwrap_or_else(PoisonError::into_inner);
         *notes.entry(what.to_owned()).or_default() += 1;
     };
+    let redial = arm.ends_with("-redial");
+    let acknowledged = !arm.contains("best-effort");
     let handle = tokio.handle().clone();
     tokio.block_on(async move {
         let (receiver, mut received) = node()?;
@@ -298,7 +307,10 @@ fn ntl(
             let sender = sender.clone();
             let count = count.clone();
             handle.spawn(async move {
-                let signal = Signal::data("notes").with_payload(payload).acknowledged();
+                let mut signal = Signal::data("notes").with_payload(payload);
+                if acknowledged {
+                    signal = signal.acknowledged();
+                }
                 if let Err(e) = sender.emit(signal).await {
                     count(&format!("emit failed: {e}"));
                 }
@@ -321,7 +333,7 @@ fn run(arm: &str, link: &Link, repetition: usize) -> Fallible<Value> {
     let before = wire_bytes()?;
     let hand = match arm {
         "http" => http(arrivals.clone(), stop.clone())?,
-        _ => ntl(&tokio, arrivals.clone(), arm == "ntl-redial", notes.clone())?,
+        _ => ntl(&tokio, arrivals.clone(), arm, notes.clone())?,
     };
 
     let payloads: Vec<Value> = living_lab_fixtures::notes(repetition as u64, PAYLOADS)
@@ -391,17 +403,18 @@ fn main() -> Fallible<()> {
         .skip(1)
         .map(|a| a.to_string_lossy().into_owned())
         .collect();
-    let [name, repetitions] = args.as_slice() else {
-        return Err("usage: bl-008 <link> <repetitions>".into());
+    let [name, repetition, arms @ ..] = args.as_slice() else {
+        return Err("usage: bl-008 <link> <repetition> <arm>...".into());
     };
     let link = link(name).ok_or("no such link")?;
     let mut runs = Vec::new();
-    for repetition in 1..=repetitions.parse()? {
-        for arm in ["http", "ntl", "ntl-redial"] {
-            let record = run(arm, &link, repetition)?;
-            eprintln!("{name} {record}");
-            runs.push(record);
+    for arm in arms {
+        if !ARMS.contains(&arm.as_str()) {
+            return Err(format!("no such arm: {arm}").into());
         }
+        let record = run(arm, &link, repetition.parse()?)?;
+        eprintln!("{name} {record}");
+        runs.push(record);
     }
     let record = json!({
         "experiment": "BL-008",
