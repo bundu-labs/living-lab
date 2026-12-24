@@ -10,21 +10,21 @@
     "id": "BL-002",
     "title": "Real browser synchronisation",
     "summary": "Two real browsers and a real relay, repeated to measure how often it fails.",
-    "phase": "specified",
+    "phase": "reported",
     "issue": 10
   },
   {
     "id": "BL-003",
     "title": "Cell persistence and portability",
     "summary": "Does a synthetic Cell survive the move between a file and a database byte for byte?",
-    "phase": "specified",
+    "phase": "reported",
     "issue": 11
   },
   {
     "id": "BL-004",
     "title": "Post-quantum encryption and integrity",
     "summary": "Hybrid ML-KEM-768 and X25519 file encryption: round trips, tampering and downgrade.",
-    "phase": "specified",
+    "phase": "reported",
     "issue": 12
   },
   {
@@ -54,7 +54,7 @@
     "id": "BL-008",
     "title": "OpenNTL adaptive communication",
     "summary": "Does OpenNTL adapt to lossy, slow links better than a plain baseline?",
-    "phase": "specified",
+    "phase": "reported",
     "issue": 16
   },
   {

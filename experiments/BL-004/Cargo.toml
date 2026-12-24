@@ -1,0 +1,23 @@
+[package]
+name = "bl-004"
+description = "BL-004: hybrid post-quantum file encryption, round trips, tampering and downgrade"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "Apache-2.0"
+publish = false
+
+# Its own workspace and lock file: the tree under test is the implementation's, not the laboratory's.
+[workspace]
+
+[dependencies]
+# The implementation under test, pinned by git revision (bundu-labs/age-hybrid main, 0.2.4). Never a mock.
+bundu-age-hybrid = { git = "https://github.com/bundu-labs/age-hybrid", rev = "d201a00d308c5b6623d001f345cde19044ef3c77" }
+serde_json = "1"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"

@@ -88,6 +88,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "bl-002"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "blake3"
 version = "1.8.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"

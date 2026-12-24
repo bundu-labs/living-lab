@@ -1,0 +1,205 @@
+# BL-002: the upstream browser suite, run many times against pinned revisions.
+# It starts only when the plan changes on a test branch: 240 browser runs are not a
+# pull request check. It publishes nothing; reports are artifacts.
+name: BL-002
+
+on:
+  push:
+    branches: ['test/**']
+    paths: [experiments/BL-002/plan.json]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: '0'
+  CARGO_PROFILE_DEV_DEBUG: '0'
+  RUST_UNDER_TEST: '1.100.1'
+
+jobs:
+  plan:
+    name: bl-002 / plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      pins: ${{ steps.plan.outputs.pins }}
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: plan
+        working-directory: experiments/BL-002
+        run: |
+          echo "pins=$(jq -c '[.pins | to_entries[] | {pin: .key} + .value]' plan.json)" >>"$GITHUB_OUTPUT"
+          # jq's own variables, not the shell's.
+          # shellcheck disable=SC2016
+          shards='.runs_per_shard as $n | .pins as $p
+            | [.cells[] as $c | range(0; $c.runs; $n) as $f
+            | {pin: $c.pin, browser: $c.browser, first: $f, runs: ([$n, $c.runs - $f] | min),
+               siafudb: $p[$c.pin].siafudb}]'
+          echo "shards=$(jq -c "$shards" plan.json)" >>"$GITHUB_OUTPUT"
+      - name: Build the runner
+        run: cargo build --locked -p bl-002
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: runner
+          path: target/debug/bl-002
+
+  build:
+    name: bl-002 / build ${{ matrix.pin.pin }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        pin: ${{ fromJSON(needs.plan.outputs.pins) }}
+    env:
+      RUSTFLAGS: -D warnings
+      GSP: ${{ matrix.pin.gsp }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: siafuDB/siafudb
+          ref: ${{ matrix.pin.siafudb }}
+          path: siafudb
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: siafuDB/siafudb-gsp
+          ref: ${{ matrix.pin.gsp }}
+          path: siafudb-gsp
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: siafudb/.nvmrc
+      - name: Rust toolchain for the revision under test
+        run: |
+          rustup toolchain install "$RUST_UNDER_TEST" --profile minimal --target wasm32-unknown-unknown
+          rustup default "$RUST_UNDER_TEST"
+          cargo install wasm-bindgen-cli --version 0.2.130 --locked
+      - name: Point siafudb at the GSP revision of this pin
+        working-directory: siafudb
+        run: |
+          sed -i -E '/^gsp-(sync|wire) = /s/rev = "[0-9a-f]{40}"/rev = "'"$GSP"'"/' Cargo.toml
+          cargo metadata --format-version 1 >/dev/null
+          test "$(grep -c "siafudb-gsp?rev=$GSP" Cargo.lock)" -ge 2
+          git diff --stat
+      - name: Build the web package
+        working-directory: siafudb
+        run: |
+          npm ci
+          npm run build --workspaces --if-present
+      - name: Build the relay
+        run: cargo build --manifest-path siafudb-gsp/Cargo.toml -p gsp-relay --release --locked
+      - name: Record what was built
+        run: |
+          mkdir -p built/web
+          cp -r siafudb/packages/siafudb-web/dist built/web/dist
+          cp siafudb-gsp/target/release/gsp-relay built/
+          rustc --version | tee built/toolchain.txt
+          node --version | tee -a built/toolchain.txt
+          (cd built && sha256sum gsp-relay web/dist/wasm/*.wasm | tee sha256.txt)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: built-${{ matrix.pin.pin }}
+          path: built
+
+  run:
+    name: bl-002 / ${{ matrix.shard.pin }} ${{ matrix.shard.browser }} from ${{ matrix.shard.first }}
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    env:
+      E2E_BROWSER: ${{ matrix.shard.browser }}
+      PIN: ${{ matrix.shard.pin }}
+      FIRST: ${{ matrix.shard.first }}
+      RUNS: ${{ matrix.shard.runs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: siafuDB/siafudb
+          ref: ${{ matrix.shard.siafudb }}
+          path: siafudb
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: siafudb/.nvmrc
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: runner
+          path: runner
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: built-${{ matrix.shard.pin }}
+          path: built
+      - name: Install the suite and its browser
+        run: |
+          (cd built && sha256sum --check sha256.txt)
+          chmod +x built/gsp-relay runner/bl-002
+          (cd siafudb && npm ci)
+          cp -r built/web/dist siafudb/packages/siafudb-web/dist
+          cd siafudb/packages/siafudb-web
+          npx playwright install --with-deps "$E2E_BROWSER"
+      - name: Record the environment
+        run: |
+          mkdir -p reports
+          {
+            . /etc/os-release; echo "os: $PRETTY_NAME"
+            echo "arch: $(uname -m)"
+            echo "cpu: $(nproc) x $(lscpu | sed -n 's/^Model name: *//p')"
+            cat built/toolchain.txt built/sha256.txt
+            (cd siafudb/packages/siafudb-web && npx playwright --version && npx vitest --version)
+            ls ~/.cache/ms-playwright
+          } | tee reports/environment.txt
+      - name: Run the suite ${{ matrix.shard.runs }} times
+        env:
+          CI: 'true'
+        run: |
+          export GSP_RELAY_BIN="$PWD/built/gsp-relay"
+          runner/bl-002 run siafudb/packages/siafudb-web reports "$FIRST" "$RUNS"
+      - name: Summary of this shard
+        if: always()
+        run: runner/bl-002 summarise reports "$RUNS" | jq 'del(.timings)' | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: reports-${{ matrix.shard.pin }}-${{ matrix.shard.browser }}-${{ matrix.shard.first }}
+          path: reports
+
+  summarise:
+    name: bl-002 / summary
+    needs: [plan, run]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: all
+      - name: One summary per pin and engine
+        run: |
+          chmod +x all/runner/bl-002
+          mkdir -p summary
+          jq -r '.cells[] | "\(.pin) \(.browser) \(.runs)"' experiments/BL-002/plan.json | while read -r pin browser runs; do
+            mkdir -p "cell/$pin-$browser"
+            for d in all/reports-"$pin"-"$browser"-*; do [ -d "$d" ] && cp -r "$d" "cell/$pin-$browser/"; done
+            all/runner/bl-002 summarise "cell/$pin-$browser" "$runs" >"summary/$pin-$browser.json"
+            cat all/reports-"$pin"-"$browser"-*/environment.txt | sort | uniq -c >"summary/$pin-$browser.environment.txt" || true
+            echo "== $pin $browser"
+            jq -c 'del(.timings) | .failures |= map({run, test})' "summary/$pin-$browser.json"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: summary
+          path: summary

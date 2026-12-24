@@ -1,0 +1,80 @@
+# BL-003 and BL-004: run each experiment against its pinned implementation and keep
+# the record it prints. A finding is a result, not a failed build: a job fails only
+# when the experiment could not run.
+name: Experiments
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['experiments/BL-003/**', 'experiments/BL-004/**', .github/workflows/experiments.yml]
+
+concurrency:
+  group: experiments-${{ github.ref }}
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: '0'
+
+jobs:
+  experiment:
+    name: experiment / ${{ matrix.id }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [BL-003, BL-004]
+    env:
+      ID: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup show active-toolchain
+      - working-directory: experiments/${{ matrix.id }}
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --release -- -D warnings
+      - name: Run it
+        working-directory: experiments/${{ matrix.id }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/record"
+          cargo run --locked --release | tee "$RUNNER_TEMP/record/$ID.json"
+          {
+            . /etc/os-release; echo "os: $PRETTY_NAME"
+            echo "arch: $(uname -m)"; echo "cpu: $(nproc) x $(lscpu | sed -n 's/^Model name: *//p')"
+            rustc --version; cargo --version
+          } | tee "$RUNNER_TEMP/record/environment.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: record-${{ matrix.id }}
+          path: ${{ runner.temp }}/record
+
+  bl-004-vectors:
+    name: experiment / BL-004 published vectors and Go age
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: bundu-labs/age-hybrid
+          ref: d201a00d308c5b6623d001f345cde19044ef3c77
+          persist-credentials: false
+      - name: Install Go age (pinned, sha256-checked)
+        env:
+          VERSION: v1.3.2
+          SHA256: cbe24006683f8eb669266162894b9a522a1af52f2665fbc63a4bb032ed26ac10
+        run: |
+          file="age-${VERSION}-linux-amd64.tar.gz"
+          curl -sSL --fail -o "$RUNNER_TEMP/$file" "https://github.com/FiloSottile/age/releases/download/$VERSION/$file"
+          echo "$SHA256  $RUNNER_TEMP/$file" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/goage"
+          tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP/goage"
+          echo "AGE_BIN_DIR=$RUNNER_TEMP/goage/age" >>"$GITHUB_ENV"
+      - name: The implementation's own vectors and exchange with Go age
+        env:
+          AGE_INTEROP_REQUIRED: '1'
+        run: cargo test --locked --test cctv --test interop -- --nocapture

@@ -1,0 +1,87 @@
+{
+  "planned_runs": 30,
+  "completed_runs": 30,
+  "incomplete_runs": [],
+  "runs_with_a_failure": 0,
+  "failure_rate_95": [0.0, 0.1135],
+  "tests_per_run": [15],
+  "skipped_tests": 0,
+  "failures": [],
+  "timings": {
+    "B joins with A's pairing code and sees the data A already had": {
+      "passed": 30,
+      "median_ms": 1492,
+      "max_ms": 3130
+    },
+    "a delete propagates, with the edges of the deleted node": {
+      "passed": 30,
+      "median_ms": 225,
+      "max_ms": 238
+    },
+    "a device restored from an older copy catches up by itself when it can read the relay first": {
+      "passed": 30,
+      "median_ms": 4833,
+      "max_ms": 5618
+    },
+    "a device with a wrong clock is reported and does not stall the others": {
+      "passed": 30,
+      "median_ms": 921,
+      "max_ms": 1113
+    },
+    "a relay that lost its data: devices notice, keep syncing, and report that history is gone": {
+      "passed": 30,
+      "median_ms": 1125,
+      "max_ms": 1290
+    },
+    "a relay that requires a registration secret: create needs it, join does not": {
+      "passed": 30,
+      "median_ms": 1162,
+      "max_ms": 1420
+    },
+    "a restored device that uploads before reading the relay needs to rejoin, and loses none of its writes": {
+      "passed": 30,
+      "median_ms": 6090,
+      "max_ms": 8618
+    },
+    "a third device with a wrong pairing code sees nothing": {
+      "passed": 30,
+      "median_ms": 758,
+      "max_ms": 926
+    },
+    "after a reload sync resumes by itself and nothing is duplicated": {
+      "passed": 30,
+      "median_ms": 667,
+      "max_ms": 2113
+    },
+    "close() stops syncing cleanly": {
+      "passed": 30,
+      "median_ms": 723,
+      "max_ms": 905
+    },
+    "concurrent edits on both sides converge to one state": {
+      "passed": 30,
+      "median_ms": 155,
+      "max_ms": 265
+    },
+    "only https relays, except on this machine": {
+      "passed": 30,
+      "median_ms": 343,
+      "max_ms": 411
+    },
+    "syncs over the IndexedDB fallback backend: join, converge, reload": {
+      "passed": 30,
+      "median_ms": 855,
+      "max_ms": 1813
+    },
+    "the relay's data directory holds no plaintext": {
+      "passed": 30,
+      "median_ms": 5,
+      "max_ms": 7
+    },
+    "writes made while B is offline sync once it is back": {
+      "passed": 30,
+      "median_ms": 2744,
+      "max_ms": 3443
+    }
+  }
+}

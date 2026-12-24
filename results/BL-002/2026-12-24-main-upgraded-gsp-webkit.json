@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "BL-002",
+  "run_id": "BL-002-2026-12-24-main-upgraded-gsp-webkit",
+  "title": "WebKit, siafudb main on 2026-12-24 with the upgraded GSP: 1 of 30 runs had a failing test",
+  "run_at": "2026-12-24T00:45:38Z",
+  "status": "negative",
+  "source_revisions": [
+    {
+      "repository": "siafuDB/siafudb",
+      "revision": "79775a5df1afa345221b9dccead12e6c5a2d4069",
+      "description": "packages/siafudb-web and its suite sync.e2e.ts, unmodified; siafudb main on 2026-12-24 with the upgraded GSP"
+    },
+    {
+      "repository": "siafuDB/siafudb-gsp",
+      "revision": "a01ba1a3546833afcbed4a00694406f6a9757574",
+      "description": "gsp-sync and gsp-wire in the web build, and the gsp-relay binary"
+    },
+    {
+      "repository": "bundu-labs/living-lab",
+      "revision": "a391224f160e5438153cfe97387b6a988e73f645",
+      "description": "the runner and workflow, as run"
+    }
+  ],
+  "environment": {
+    "os": "Ubuntu 26.04.1 LTS (GitHub-hosted ubuntu-latest)",
+    "arch": "x86_64",
+    "toolchain": "rustc 1.100.1; Node v24.24.0; vitest 5.1.2",
+    "browser": "WebKit (playwright 1.66.0, build 2405, headless)",
+    "notes": "4 virtual CPUs; ten runs to a machine."
+  },
+  "methodology": "30 runs of the upstream suite packages/siafudb-web/test/e2e/sync.e2e.ts (15 tests), each in a fresh process with a new relay, browser and storage. No retries, no changed timeouts, no run left out. The rule for the status was fixed in experiments/BL-002/README.md before the first run: one failing test in one run makes the result negative unless the failure is shown to come from the harness.",
+  "expected": "All 15 tests pass in every run.",
+  "observed": "30 of 30 runs completed. 1 of 30 runs had at least one failing test (3%; 95% Wilson interval 0.6% to 16.7%). What failed: the graphs were equal, but the count of remote-change notices, read at that instant, was 0 instead of 1 (1 run: 1). No wait for devices to reach the same graph timed out in any run. The offline scenario took a median of 1.8 s and at most 1.9 s, of which about 1.5 s is a fixed wait in the test. The rejoin test of siafudb#73 passed 30 of 30 times.",
+  "evidence": [
+    {
+      "kind": "ci-run",
+      "location": "https://github.com/bundu-labs/living-lab/actions/runs/51475998318",
+      "description": "The workflow run: jobs \"bl-002 / main-upgraded-gsp webkit from ...\" and the per-run reports as artifacts."
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-002/evidence/main-upgraded-gsp-webkit.json",
+      "description": "Counts, every failure with its message, and timings.",
+      "sha256": "06f258fb6e563ab5a798a6b226c5d950907ef8bd8e447b1707d9b15d1407d7f9"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-002/evidence/main-upgraded-gsp-webkit.environment.txt",
+      "description": "Machines, versions and hashes of what was built; the number is how many machines reported the line.",
+      "sha256": "0e309c556a1e992fcc673e05a777c55263629622968039eaf670faf1b53db1d3"
+    }
+  ],
+  "limitations": [
+    "Whether each failure is a fault in the product or a test that reads too early is not established. Upstream has already fixed one test that read the notice count too early (siafudb#64); two later tests still read it the same way. That could explain a count of 0, but not a count of 22 and not the extra device.",
+    "Two contexts of one browser on one machine over loopback; 'offline' is Playwright's emulation, not a real radio link.",
+    "Playwright's headless builds on x86_64 Linux: no phone, no Safari, no branded browser.",
+    "One suite of scripted scenarios with a handful of records.",
+    "The upgraded GSP has no source change from the pinned one, and its relay binary is byte for byte the same, so a difference between the two pins says nothing about the upgrade."
+  ],
+  "synthetic_data_only": true
+}

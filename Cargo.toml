@@ -1,10 +1,13 @@
 [workspace]
 resolver = "3"
+# Experiments that carry an implementation's whole dependency tree lock it on their own.
+exclude = ["experiments/BL-003", "experiments/BL-004", "experiments/BL-008"]
 members = [
   "crates/living-lab-results",
   "crates/living-lab-fixtures",
   "crates/living-lab-runner",
   "experiments/BL-001",
+  "experiments/BL-002",
 ]
 
 [workspace.package]

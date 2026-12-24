@@ -1,0 +1,25 @@
+[package]
+name = "bl-003"
+description = "BL-003: a synthetic Cell between a file and a SiafuDB row"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "Apache-2.0"
+publish = false
+
+# Its own workspace and lock file: the tree under test is the implementations', not the laboratory's.
+[workspace]
+
+[dependencies]
+# The implementations under test, pinned by git revision. Never a mock.
+siafudb-cell = { git = "https://github.com/siafuDB/cell", rev = "c0e301be9b4623c8e5d0526cc1da210373e10b14" }
+siafudb-core = { git = "https://github.com/siafuDB/siafudb", rev = "79775a5df1afa345221b9dccead12e6c5a2d4069" }
+living-lab-fixtures = { path = "../../crates/living-lab-fixtures" }
+serde_json = "1"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"

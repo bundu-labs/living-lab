@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "BL-003",
+  "run_id": "BL-003-2026-12-24-cell-as-document",
+  "title": "SiafuDB's document call refuses every cell",
+  "run_at": "2026-12-24T00:54:51Z",
+  "status": "negative",
+  "source_revisions": [
+    {
+      "repository": "siafuDB/cell",
+      "revision": "c0e301be9b4623c8e5d0526cc1da210373e10b14",
+      "description": "siafudb-cell 0.2.0, the draft 0.1.0 validator"
+    },
+    {
+      "repository": "siafuDB/siafudb",
+      "revision": "79775a5df1afa345221b9dccead12e6c5a2d4069",
+      "description": "siafudb-core, native profile"
+    },
+    {
+      "repository": "bundu-labs/living-lab",
+      "revision": "ef977718471796cf818c74ebcb7eb281c1caa932",
+      "description": "the experiment, as run"
+    }
+  ],
+  "environment": {
+    "os": "Ubuntu 26.04.1 LTS (GitHub-hosted ubuntu-latest)",
+    "arch": "x86_64",
+    "toolchain": "rustc 1.100.0"
+  },
+  "methodology": "The same 212 cells were given to SiafuDB::doc_insert, the only call at this revision that takes a JSON document. As a control, so was a document with plain member names.",
+  "expected": "By the hypothesis, the database takes a cell as a document. Reading the source beforehand suggested that it would not, and the experiment's README said so before the run.",
+  "observed": "None of the 212 cells was accepted: the call refuses any member name that is not a plain identifier, and every cell has \"@context\". The control document was accepted. Each refusal is an error the caller sees.",
+  "evidence": [
+    {
+      "kind": "ci-run",
+      "location": "https://github.com/bundu-labs/living-lab/actions/runs/51477444065",
+      "description": "Job \"experiment / BL-003\": the program built and run at the pinned revisions."
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-003/evidence/record.json",
+      "description": "The record the program printed.",
+      "sha256": "4c130b6367c3baeccb06e6c97eab173c22bfea5d983989552a97df3671632094"
+    }
+  ],
+  "limitations": [
+    "The Cell specification is a proposed draft; this describes the draft and its prototype, not an adopted standard.",
+    "This is a gap between two projects, not data loss: a cell can be stored as one property (see BL-003-2026-12-24-cell-as-node-property).",
+    "Only the native doc_insert call was tried, not a future adapter or a mapping chosen by an application."
+  ],
+  "synthetic_data_only": true
+}

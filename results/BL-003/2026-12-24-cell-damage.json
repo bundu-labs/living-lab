@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "BL-003",
+  "run_id": "BL-003-2026-12-24-cell-damage",
+  "title": "Damage to a cell's facts is always caught; damage to its signature label is not",
+  "run_at": "2026-12-24T00:54:51Z",
+  "status": "negative",
+  "source_revisions": [
+    {
+      "repository": "siafuDB/cell",
+      "revision": "c0e301be9b4623c8e5d0526cc1da210373e10b14",
+      "description": "siafudb-cell 0.2.0, the draft 0.1.0 validator"
+    },
+    {
+      "repository": "bundu-labs/living-lab",
+      "revision": "ef977718471796cf818c74ebcb7eb281c1caa932",
+      "description": "the experiment, as run"
+    }
+  ],
+  "environment": {
+    "os": "Ubuntu 26.04.1 LTS (GitHub-hosted ubuntu-latest)",
+    "arch": "x86_64",
+    "toolchain": "rustc 1.100.0"
+  },
+  "methodology": "One sealed synthetic cell of 509 bytes was cut at every length and had each of its 4,072 bits flipped in turn. After each change a reader parsed it, validated it (which checks the hash) and verified the signature with the owner's key. This check is an addition to the plan in the tracking issue, which names truncation only; it was registered before the run.",
+  "expected": "Every changed cell is refused, or its hash or signature no longer checks.",
+  "observed": "All 509 cut cells were refused. Of the 4072 single-bit changes, 3748 were caught and 324 still passed every check. None of those 324 changed a fact or a word of the cell. They changed the labels beside the signature, by value or by name: proof.type (151), proof.cryptosuite (166) and the first character of proof.proofValue (7). The prototype neither signs those labels nor reads them.",
+  "evidence": [
+    {
+      "kind": "ci-run",
+      "location": "https://github.com/bundu-labs/living-lab/actions/runs/51477444065",
+      "description": "Job \"experiment / BL-003\": the program built and run at the pinned revisions."
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-003/evidence/record.json",
+      "description": "The record the program printed.",
+      "sha256": "4c130b6367c3baeccb06e6c97eab173c22bfea5d983989552a97df3671632094"
+    }
+  ],
+  "limitations": [
+    "The Cell specification is a proposed draft; this describes the draft and its prototype, not an adopted standard.",
+    "The validator says of itself that its proof is a prototype that follows the shape of a W3C Data Integrity proof, not its algorithm.",
+    "One cell and one bit at a time. This is about accidental damage and simple edits, not a security review.",
+    "What an attacker could do with a changed label was not tried."
+  ],
+  "synthetic_data_only": true
+}

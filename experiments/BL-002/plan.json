@@ -1,0 +1,27 @@
+{
+  "registered": "2026-12-24",
+  "runs_per_shard": 10,
+  "pins": {
+    "failing-commit": {
+      "siafudb": "9beee82c4d7b7fd13e4260d2c040fe0590dc35be",
+      "gsp": "5455b11f86ddcf27c4bc4b618176a20578b4b726"
+    },
+    "main-pinned-gsp": {
+      "siafudb": "79775a5df1afa345221b9dccead12e6c5a2d4069",
+      "gsp": "5455b11f86ddcf27c4bc4b618176a20578b4b726"
+    },
+    "main-upgraded-gsp": {
+      "siafudb": "79775a5df1afa345221b9dccead12e6c5a2d4069",
+      "gsp": "a01ba1a3546833afcbed4a00694406f6a9757574"
+    }
+  },
+  "cells": [
+    { "pin": "failing-commit", "browser": "firefox", "runs": 60 },
+    { "pin": "main-pinned-gsp", "browser": "chromium", "runs": 30 },
+    { "pin": "main-pinned-gsp", "browser": "firefox", "runs": 30 },
+    { "pin": "main-pinned-gsp", "browser": "webkit", "runs": 30 },
+    { "pin": "main-upgraded-gsp", "browser": "chromium", "runs": 30 },
+    { "pin": "main-upgraded-gsp", "browser": "firefox", "runs": 30 },
+    { "pin": "main-upgraded-gsp", "browser": "webkit", "runs": 30 }
+  ]
+}

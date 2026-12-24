@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "BL-004",
+  "run_id": "BL-004-2026-12-24-age-hybrid",
+  "title": "Hybrid post-quantum files open correctly and refuse every damaged copy tried",
+  "run_at": "2026-12-24T00:54:51Z",
+  "status": "positive",
+  "source_revisions": [
+    {
+      "repository": "bundu-labs/age-hybrid",
+      "revision": "d201a00d308c5b6623d001f345cde19044ef3c77",
+      "description": "bundu-age-hybrid 0.2.4, main"
+    },
+    {
+      "repository": "bundu-labs/living-lab",
+      "revision": "ef977718471796cf818c74ebcb7eb281c1caa932",
+      "description": "the experiment, as run"
+    }
+  ],
+  "environment": {
+    "os": "Ubuntu 26.04.1 LTS (GitHub-hosted ubuntu-latest)",
+    "arch": "x86_64",
+    "toolchain": "rustc 1.100.0"
+  },
+  "methodology": "experiments/BL-004: round trips of 14 sizes from 0 bytes to 16 MiB to one and three recipients; every bit of a small file flipped, and the chunk edges and 2,000 positions of a three-chunk file; the small file cut at every length; chunks swapped, dropped, repeated and appended; downgrades, including a file whose writer went round the library's rule against mixing key types. The implementation's own tests against the C2SP age vectors and Go age 1.3.2 were run at the same revision.",
+  "expected": "Every round trip returns the same bytes. Every damaged, cut or rearranged file ends in an error without a panic and releases nothing but a true beginning of the original. Every downgrade is refused.",
+  "observed": "All 21,273 cases held: 84 round trips, 19,205 single-bit changes, 1,969 cut files, 8 rearranged files and 7 downgrades. The 109 published vectors that can be run passed (18 of them hybrid), and files passed both ways between this library and Go age. Measured, not judged: the hybrid key adds 1,659 bytes to a small file where X25519 alone adds 200, whatever the size of the payload up to 64 KiB. Encrypting a 1 kB file took about 0.1 ms, and a 16 MiB file about 17 ms, with either kind of key.",
+  "evidence": [
+    {
+      "kind": "ci-run",
+      "location": "https://github.com/bundu-labs/living-lab/actions/runs/51477444065",
+      "description": "Jobs \"experiment / BL-004\" and \"experiment / BL-004 published vectors and Go age\"."
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-004/evidence/record.json",
+      "description": "The record the program printed, with the measurements.",
+      "sha256": "e00980ba5bcc6e927b4246e5a99c2ebe6fa25ef2d78ae053456c8b37eb6b26b0"
+    }
+  ],
+  "limitations": [
+    "This does not show that the construction is secure. That needs cryptographic review, and the crate's README says no human cryptographer has reviewed it.",
+    "Synthetic keys and payloads. Side channels, key storage and randomness were not tested.",
+    "Times come from one shared server, not a phone.",
+    "GSP's post-quantum signatures, the second subject in the tracking issue, were not tested."
+  ],
+  "synthetic_data_only": true
+}

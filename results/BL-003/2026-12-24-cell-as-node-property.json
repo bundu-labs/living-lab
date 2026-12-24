@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "BL-003",
+  "run_id": "BL-003-2026-12-24-cell-as-node-property",
+  "title": "A cell kept as one property comes back byte for byte",
+  "run_at": "2026-12-24T00:54:51Z",
+  "status": "positive",
+  "source_revisions": [
+    {
+      "repository": "siafuDB/cell",
+      "revision": "c0e301be9b4623c8e5d0526cc1da210373e10b14",
+      "description": "siafudb-cell 0.2.0, the draft 0.1.0 validator"
+    },
+    {
+      "repository": "siafuDB/siafudb",
+      "revision": "79775a5df1afa345221b9dccead12e6c5a2d4069",
+      "description": "siafudb-core, native profile"
+    },
+    {
+      "repository": "bundu-labs/living-lab",
+      "revision": "ef977718471796cf818c74ebcb7eb281c1caa932",
+      "description": "the experiment, as run"
+    }
+  ],
+  "environment": {
+    "os": "Ubuntu 26.04.1 LTS (GitHub-hosted ubuntu-latest)",
+    "arch": "x86_64",
+    "toolchain": "rustc 1.100.0"
+  },
+  "methodology": "212 sealed synthetic cells (200 plain, 12 awkward: 1 MiB of Markdown, three languages, unknown terms, unusual numbers, control characters, query-like text, 60 levels of nesting, an indented file, a two-version chain) were written to .cell files, read, stored as the text property of a node keyed by @id in a file-backed SiafuDB, read after closing and reopening it and again from an exported snapshot, and written to a file.",
+  "expected": "At every step the same bytes, the same RFC 8785 canonical form and hash, and a cell that is still valid and signed by the same key.",
+  "observed": "All 1272 checks held: 212 cells, two ways back (reopened database, snapshot), three checks each. Nothing was lost or changed.",
+  "evidence": [
+    {
+      "kind": "ci-run",
+      "location": "https://github.com/bundu-labs/living-lab/actions/runs/51477444065",
+      "description": "Job \"experiment / BL-003\": the program built and run at the pinned revisions."
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-003/evidence/record.json",
+      "description": "The record the program printed.",
+      "sha256": "4c130b6367c3baeccb06e6c97eab173c22bfea5d983989552a97df3671632094"
+    }
+  ],
+  "limitations": [
+    "The Cell specification is a proposed draft; this describes the draft and its prototype, not an adopted standard.",
+    "SiafuDB has no Cell adapter at this revision: the cell is one piece of text to the database, so its facts cannot be queried or synchronised one by one.",
+    "One process on one machine; the database was closed normally, so nothing is shown about a crash or power loss.",
+    "The browser build and synchronisation between devices were not tested."
+  ],
+  "synthetic_data_only": true
+}

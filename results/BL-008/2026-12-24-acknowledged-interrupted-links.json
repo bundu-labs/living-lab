@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "BL-008",
+  "run_id": "BL-008-2026-12-24-acknowledged-interrupted-links",
+  "title": "OpenNTL rides out a 30 second silence but does not come back after a reset connection",
+  "run_at": "2026-12-24T01:42:37Z",
+  "status": "negative",
+  "source_revisions": [
+    {
+      "repository": "openNTL/ntl",
+      "revision": "d49a885103008bc5c8cc877635e52833811fe48f",
+      "description": "ntl-net and ntl-core 0.2.0-beta.1, default configuration"
+    },
+    {
+      "repository": "bundu-labs/living-lab",
+      "revision": "ef977718471796cf818c74ebcb7eb281c1caa932",
+      "description": "the experiment, as run"
+    }
+  ],
+  "environment": {
+    "os": "Ubuntu 26.04.1 LTS (GitHub-hosted ubuntu-latest)",
+    "arch": "x86_64",
+    "toolchain": "rustc 1.100.0, iproute2 6.19.0, sch_netem, iptables 1.8.11 (nf_tables)"
+  },
+  "methodology": "experiments/BL-008, first run, interrupted links (blackout, reset): 100 synthetic payloads, two a second, from one OpenNTL node to another over a loopback shaped with tc netem, next to plain HTTP posts of the same payloads on the same link. OpenNTL signals were sent in the acknowledged class. Five repetitions. A payload counts when the receiving application is handed it.",
+  "expected": "At least as many payloads arrive as over plain HTTP in at least four of five repetitions on every link, for at most twice the bytes.",
+  "observed": "Delivered: blackout: 95 to 99 of 100 arrived, against 100 for http; 1,513 bytes a payload against 469; median wait 16.1 s against 45.4 s; reset: 11 to 19 of 100 arrived, against 100 for http; 1,877 bytes a payload against 451; median wait 0.9 s against 18.1 s. In the 30 second blackout the connection survived, and all 13 missing payloads were refused by the receiver with no_route, as on a clean link. After the reset the sender never dialled again: 392 of the 414 missing payloads had no peer to go to. With an application that dials again: blackout 98 to 100, reset 77 to 83 arrived.",
+  "evidence": [
+    {
+      "kind": "ci-run",
+      "location": "https://github.com/bundu-labs/living-lab/actions/runs/51477435493",
+      "description": "The run: every arm, five repetitions on every link."
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-008/evidence/first-run.json",
+      "description": "Every run of every arm, with counts, waits and bytes.",
+      "sha256": "caea2ed204c1641299cf38aab3ff90273d5762340c75dd511aeae6c4ffeab1f0"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-008/evidence/first-run.environment.txt",
+      "description": "The machines.",
+      "sha256": "68e8eb9c964d60c117c842eeddef94917e268cae4788698d5aa61124c0ce61af"
+    }
+  ],
+  "limitations": [
+    "OpenNTL defines a retry policy and nothing in the runtime calls it at this revision, so this measures the runtime as it ships, not the protocol its documents describe.",
+    "Emulated links on one machine. Real radio links lose packets in bursts and change speed.",
+    "One sender, one receiver and one path. Routing between several peers, which is what OpenNTL learns, was not exercised, so this says nothing about whether that learning helps in a larger network.",
+    "The baseline sends one request at a time and waits for each answer, so on slow links its payloads queue behind each other. Its longer waits are partly that choice, not a property of HTTP.",
+    "Packets the emulated link drops are not in the byte counts of either arm. The baseline has no TLS and no signatures; OpenNTL signs every signal.",
+    "100 payloads of about 200 bytes a run, two a second. Waits are those of the payloads that arrived."
+  ],
+  "synthetic_data_only": true
+}

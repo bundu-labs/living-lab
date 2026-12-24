@@ -1,0 +1,100 @@
+{
+  "planned_runs": 30,
+  "completed_runs": 30,
+  "incomplete_runs": [],
+  "runs_with_a_failure": 2,
+  "failure_rate_95": [0.0185, 0.2132],
+  "tests_per_run": [15],
+  "skipped_tests": 0,
+  "failures": [
+    {
+      "run": 3,
+      "test": "syncs over the IndexedDB fallback backend: join, converge, reload",
+      "duration_ms": 932,
+      "message": "AssertionError: expected +0 to be 1 // Object.is equality\n    at /home/runner/work/living-lab/living-lab/siafudb/packages/siafudb-web/test/e2e/sync.e2e.ts:788:39\n    at async file:///home/runner/work/living-lab/living-lab/siafudb/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+    },
+    {
+      "run": 14,
+      "test": "a relay that lost its data: devices notice, keep syncing, and report that history is gone",
+      "duration_ms": 745,
+      "message": "AssertionError: expected [ { appliedSeq: +0, …(6) }, …(1) ] to have a length of 1 but got 2\n    at Proxy.<anonymous> (file:///home/runner/work/living-lab/living-lab/siafudb/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1864:20)\n    at Proxy.<anonymous> (file:///home/runner/work/living-lab/living-lab/siafudb/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/runner/work/living-lab/living-lab/siafudb/node_modules/chai/index.js:1737:25)\n    at /home/runner/work/living-lab/living-lab/siafudb/packages/siafudb-web/test/e2e/sync.e2e.ts:1232:42\n    at async file:///home/runner/work/living-lab/living-lab/siafudb/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+    }
+  ],
+  "timings": {
+    "B joins with A's pairing code and sees the data A already had": {
+      "passed": 30,
+      "median_ms": 409,
+      "max_ms": 520
+    },
+    "a delete propagates, with the edges of the deleted node": {
+      "passed": 30,
+      "median_ms": 132,
+      "max_ms": 443
+    },
+    "a device restored from an older copy catches up by itself when it can read the relay first": {
+      "passed": 30,
+      "median_ms": 1337,
+      "max_ms": 1954
+    },
+    "a device with a wrong clock is reported and does not stall the others": {
+      "passed": 30,
+      "median_ms": 587,
+      "max_ms": 834
+    },
+    "a relay that lost its data: devices notice, keep syncing, and report that history is gone": {
+      "passed": 29,
+      "median_ms": 836,
+      "max_ms": 1046
+    },
+    "a relay that requires a registration secret: create needs it, join does not": {
+      "passed": 30,
+      "median_ms": 698,
+      "max_ms": 1106
+    },
+    "a restored device that uploads before reading the relay needs to rejoin, and loses none of its writes": {
+      "passed": 30,
+      "median_ms": 1936,
+      "max_ms": 2415
+    },
+    "a third device with a wrong pairing code sees nothing": {
+      "passed": 30,
+      "median_ms": 321,
+      "max_ms": 1079
+    },
+    "after a reload sync resumes by itself and nothing is duplicated": {
+      "passed": 30,
+      "median_ms": 567,
+      "max_ms": 779
+    },
+    "close() stops syncing cleanly": {
+      "passed": 30,
+      "median_ms": 18,
+      "max_ms": 22
+    },
+    "concurrent edits on both sides converge to one state": {
+      "passed": 30,
+      "median_ms": 148,
+      "max_ms": 247
+    },
+    "only https relays, except on this machine": {
+      "passed": 30,
+      "median_ms": 115,
+      "max_ms": 146
+    },
+    "syncs over the IndexedDB fallback backend: join, converge, reload": {
+      "passed": 29,
+      "median_ms": 610,
+      "max_ms": 806
+    },
+    "the relay's data directory holds no plaintext": {
+      "passed": 30,
+      "median_ms": 5,
+      "max_ms": 19
+    },
+    "writes made while B is offline sync once it is back": {
+      "passed": 30,
+      "median_ms": 2810,
+      "max_ms": 3338
+    }
+  }
+}

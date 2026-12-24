@@ -1,0 +1,26 @@
+[package]
+name = "bl-008"
+description = "BL-008: OpenNTL and plain HTTP/1.1 over the same emulated poor links"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "Apache-2.0"
+publish = false
+
+# Its own workspace and lock file: the tree under test is the implementation's, not the laboratory's.
+[workspace]
+
+[dependencies]
+# The implementation under test, pinned by git revision (openNTL/ntl main, 0.2.0-beta.1). Never a mock.
+ntl-core = { git = "https://github.com/openNTL/ntl", rev = "d49a885103008bc5c8cc877635e52833811fe48f" }
+ntl-net = { git = "https://github.com/openNTL/ntl", rev = "d49a885103008bc5c8cc877635e52833811fe48f" }
+living-lab-fixtures = { path = "../../crates/living-lab-fixtures" }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "sync", "time"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"

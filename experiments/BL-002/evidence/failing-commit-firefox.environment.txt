@@ -1,0 +1,14 @@
+      6 352652c850217b2eeff5350be70a95ed1894326aeada18ef76f3e25412c85b0b  web/dist/wasm/siafudb_wasm_bg.wasm
+      6 78caa447363af9fa99f97ee8dc8b13ba0bda5c420a5419a77f2ff03cf1de2647  gsp-relay
+      6 Version 1.65.1
+      6 arch: x86_64
+      2 cpu: 4 x AMD EPYC 7763 64-Core Processor
+      1 cpu: 4 x AMD EPYC 9V45 96-Core Processor
+      2 cpu: 4 x AMD EPYC 9V74 80-Core Processor
+      1 cpu: 4 x INTEL(R) XEON(R) PLATINUM 8573C
+      6 ffmpeg-1013
+      6 firefox-1572
+      6 os: Ubuntu 26.04.1 LTS
+      6 rustc 1.100.1 (20ddd0171 2026-11-25)
+      6 v24.24.0
+      6 vitest/5.1.0 linux-x64 node-v24.24.0
