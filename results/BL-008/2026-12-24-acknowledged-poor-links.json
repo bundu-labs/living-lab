@@ -35,7 +35,7 @@
       "kind": "artifact",
       "location": "experiments/BL-008/evidence/first-run.json",
       "description": "Every run of every arm, with counts, waits and bytes.",
-      "sha256": "8f33af3acf2d54550404a3761263b923781f3bcf1cdf8fb9fbc03a01f093c09d"
+      "sha256": "f65826b874c2ffffe62e8f1c51bb6779b42c9d3ca824956881a06818559c2bfb"
     },
     {
       "kind": "artifact",
