@@ -14,7 +14,8 @@ Every experiment has a tracking issue; results are published whatever they show.
 - BL-002: [real browser synchronisation](experiments/BL-002/README.md). 240 runs of the upstream browser suite.
 - BL-003: [Cell persistence and portability](experiments/BL-003/README.md). A synthetic Cell between a file and a SiafuDB row.
 - BL-004: [post-quantum encryption and integrity](experiments/BL-004/README.md). Round trips, damage and downgrades.
-- BL-005 to BL-009: specified in issues #13 to #17. No results until they have run.
+- BL-008: [OpenNTL adaptive communication](experiments/BL-008/README.md). OpenNTL next to plain HTTP on emulated poor and interrupted links.
+- BL-005, BL-006, BL-007 and BL-009: described in issues #13, #14, #15 and #17. No results until they have run.
 
 The interactive two-browser demo is not live yet (see issue #5).
 

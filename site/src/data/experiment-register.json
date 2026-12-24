@@ -54,7 +54,7 @@
     "id": "BL-008",
     "title": "OpenNTL adaptive communication",
     "summary": "Does OpenNTL adapt to lossy, slow links better than a plain baseline?",
-    "phase": "specified",
+    "phase": "reported",
     "issue": 16
   },
   {
