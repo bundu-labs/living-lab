@@ -1,0 +1,41 @@
+name: BL-009
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'experiments/BL-009/**'
+      - 'results/BL-009/**'
+      - '.github/workflows/bl-009.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  classifier:
+    name: Mzizi and Rust native classifier
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: mzizi-dev/mzizi
+          ref: 52cc7c07680825d6a1ed1581df87f6eb3053f343
+          path: mzizi-compiler
+          sparse-checkout: compiler
+          persist-credentials: false
+      - run: rustup show active-toolchain
+      - run: rustfmt --edition 2024 --check experiments/BL-009/classifier.rs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/bl009-evidence"
+          python3 experiments/BL-009/run.py --compiler-checkout mzizi-compiler \
+            --evidence "$RUNNER_TEMP/bl009-evidence"
+      - run: cargo run --locked -p living-lab-runner -- validate results/BL-009
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: bl-009-evidence
+          path: ${{ runner.temp }}/bl009-evidence
