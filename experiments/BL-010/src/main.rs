@@ -34,9 +34,9 @@ fn params(value: Value) -> Fallible<Map<String, Value>> {
         .ok_or_else(|| "expected a JSON object".into())
 }
 
-fn policy(path: &Path) -> Fallible<BTreeMap<i64, bool>> {
+fn policy(source: &str) -> Fallible<BTreeMap<i64, bool>> {
     let mut result = BTreeMap::new();
-    for line in std::fs::read_to_string(path)?.lines() {
+    for line in source.lines() {
         let (score, decision) = line
             .split_once(':')
             .ok_or("malformed Mzizi policy output")?;
@@ -474,10 +474,9 @@ async fn replica_probe(
 
 #[tokio::main]
 async fn main() -> Fallible<()> {
-    let policy_file = std::env::args_os()
-        .nth(1)
-        .ok_or("usage: bl-010 policy-output.txt")?;
-    let rules = policy(Path::new(&policy_file))?;
+    // The compiled fixture output is supplied on stdin, not an executable-path assumption.
+    let source = std::io::read_to_string(std::io::stdin())?;
+    let rules = policy(&source)?;
     let oracle = BTreeMap::from([(0, false), (49, false), (50, true), (100, true)]);
     let policy_passed = rules == oracle;
     let dir = tempfile::tempdir()?;

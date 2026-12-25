@@ -71,7 +71,9 @@ jobs:
           status=$(jq -er .status "$record")
           tar -czf "$RUNNER_TEMP/bl-010-results.tar.gz" evidence results
           tag="bl-010-results-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          notes="Synthetic research evidence. Outcome: $status. Schema-valid evidence bundle; no production data."
+          ci_url="https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
             --title "BL-010 experiment result: $status ($GITHUB_RUN_ID)" \
-            --notes "Synthetic research evidence. Outcome: $status. Source and full schema-valid evidence bundle attached; no production data. CI: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID." \
+            --notes "$notes CI: $ci_url" \
             "$RUNNER_TEMP/bl-010-results.tar.gz" "$record"

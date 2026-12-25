@@ -17,7 +17,7 @@ if [ "$(git -C "$mz" rev-parse HEAD)" = "$MZ_PIN" ] && git -C "$mz" diff --quiet
   && cargo +1.100.0 clippy --locked --all-targets -- -D warnings > "$out/evidence/clippy.log" 2>&1 \
   && cargo +1.100.0 build --locked > "$out/evidence/build.log" 2>&1; then
   touch "$out/evidence/build-ok"
-  if ./target/debug/bl-010 "$out/evidence/policy.txt" > "$out/replica.raw" 2> "$out/evidence/replica.stderr" && jq -e 'type == "object"' "$out/replica.raw" >/dev/null; then
+  if ./target/debug/bl-010 < "$out/evidence/policy.txt" > "$out/replica.raw" 2> "$out/evidence/replica.stderr" && jq -e 'type == "object"' "$out/replica.raw" >/dev/null; then
     clean_log "$out/replica.raw" "$out/evidence/replica.json"
   else
     record_failure replica 'Probe did not emit a complete JSON record; see stderr.'

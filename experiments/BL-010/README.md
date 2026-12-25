@@ -46,7 +46,7 @@ From an exact clean checkout of the Mzizi revision above, build
 `cargo +1.100.0 build -p mzizi-lang-compiler --features driver --bin mz-driver`.
 Use the resulting driver to run `admission.mz` with stdout captured into
 `policy.txt` (stderr retained). From this directory use
-`cargo +1.100.0 run --locked -- policy.txt` and retain the full JSON. No fake
+`cargo +1.100.0 run --locked < policy.txt` and retain the full JSON. No fake
 output is accepted. `bounded_loop_passed` is the assertion, not the process exit
 code. Evaluate status from raw evidence, record source revisions and real
 environment, and keep positive, negative and inconclusive runs.
