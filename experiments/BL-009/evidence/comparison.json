@@ -1,0 +1,991 @@
+{
+  "compiler_revision": "52cc7c07680825d6a1ed1581df87f6eb3053f343",
+  "fixture_sha256": "b0b4e4946ebfb6814e516e274d120a15194a28d3f537a6155312799d38c7423a",
+  "cases": 162,
+  "mzizi_correct": 162,
+  "rust_correct": 162,
+  "exact_output_match": true,
+  "exit_codes": {
+    "check": 0,
+    "contract": 0,
+    "mz_run": 0,
+    "rust_run": 0
+  },
+  "authoring_tokens": null,
+  "authoring_iterations": null,
+  "competitive_result": "inconclusive",
+  "comparisons": [
+    {
+      "id": "case-000",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-001",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-002",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-003",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-004",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-005",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-006",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-007",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-008",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-009",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-010",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-011",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-012",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-013",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-014",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-015",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-016",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-017",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-018",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-019",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-020",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-021",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-022",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-023",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-024",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-025",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-026",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-027",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-028",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-029",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-030",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-031",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-032",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-033",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-034",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-035",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-036",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-037",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-038",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-039",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-040",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-041",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-042",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-043",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-044",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-045",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-046",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-047",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-048",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-049",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-050",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-051",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-052",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-053",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-054",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-055",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-056",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-057",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-058",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-059",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-060",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-061",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-062",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-063",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-064",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-065",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-066",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-067",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-068",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-069",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-070",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-071",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-072",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-073",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-074",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-075",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-076",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-077",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-078",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-079",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-080",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-081",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-082",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-083",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-084",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-085",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-086",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-087",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-088",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-089",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-090",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-091",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-092",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-093",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-094",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-095",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-096",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-097",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-098",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-099",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-100",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-101",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-102",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-103",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-104",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-105",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-106",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-107",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-108",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-109",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-110",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-111",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-112",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-113",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-114",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-115",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-116",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-117",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-118",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-119",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-120",
+      "expected": "inconclusive",
+      "mzizi": "inconclusive",
+      "rust": "inconclusive"
+    },
+    {
+      "id": "case-121",
+      "expected": "positive",
+      "mzizi": "positive",
+      "rust": "positive"
+    },
+    {
+      "id": "case-122",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-123",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-124",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-125",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-126",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-127",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-128",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-129",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-130",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-131",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-132",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-133",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-134",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-135",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-136",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-137",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-138",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-139",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-140",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-141",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-142",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-143",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-144",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-145",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-146",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-147",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-148",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-149",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-150",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-151",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-152",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-153",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-154",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-155",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-156",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-157",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-158",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-159",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-160",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    },
+    {
+      "id": "case-161",
+      "expected": "negative",
+      "mzizi": "negative",
+      "rust": "negative"
+    }
+  ]
+}

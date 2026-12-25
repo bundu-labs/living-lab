@@ -1,0 +1,188 @@
+//! BL-009 handwritten classifier. The harness appends the fixture calls.
+struct Observation {
+    reliable: bool,
+    nodes: u8,
+    snapshots: u8,
+    replay: u8,
+    fork_free: u8,
+}
+
+fn classify(o: Observation) -> &'static str {
+    let evidence = [o.nodes, o.snapshots, o.replay, o.fork_free];
+    assert!(evidence.iter().all(|&value| value <= 2));
+    if !o.reliable {
+        return "inconclusive";
+    }
+    if evidence.contains(&2) {
+        return "negative";
+    }
+    if evidence.iter().all(|&value| value == 1) {
+        return "positive";
+    }
+    "inconclusive"
+}
+
+fn main() {
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 0, replay: 0, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 0, replay: 0, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 0, replay: 0, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 0, replay: 1, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 0, replay: 1, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 0, replay: 1, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 0, replay: 2, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 0, replay: 2, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 0, replay: 2, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 1, replay: 0, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 1, replay: 0, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 1, replay: 0, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 1, replay: 1, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 1, replay: 1, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 1, replay: 1, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 1, replay: 2, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 1, replay: 2, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 1, replay: 2, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 2, replay: 0, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 2, replay: 0, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 2, replay: 0, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 2, replay: 1, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 2, replay: 1, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 2, replay: 1, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 2, replay: 2, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 2, replay: 2, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 0, snapshots: 2, replay: 2, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 0, replay: 0, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 0, replay: 0, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 0, replay: 0, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 0, replay: 1, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 0, replay: 1, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 0, replay: 1, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 0, replay: 2, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 0, replay: 2, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 0, replay: 2, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 1, replay: 0, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 1, replay: 0, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 1, replay: 0, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 1, replay: 1, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 1, replay: 1, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 1, replay: 1, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 1, replay: 2, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 1, replay: 2, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 1, replay: 2, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 2, replay: 0, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 2, replay: 0, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 2, replay: 0, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 2, replay: 1, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 2, replay: 1, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 2, replay: 1, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 2, replay: 2, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 2, replay: 2, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 1, snapshots: 2, replay: 2, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 0, replay: 0, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 0, replay: 0, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 0, replay: 0, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 0, replay: 1, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 0, replay: 1, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 0, replay: 1, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 0, replay: 2, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 0, replay: 2, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 0, replay: 2, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 1, replay: 0, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 1, replay: 0, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 1, replay: 0, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 1, replay: 1, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 1, replay: 1, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 1, replay: 1, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 1, replay: 2, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 1, replay: 2, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 1, replay: 2, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 2, replay: 0, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 2, replay: 0, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 2, replay: 0, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 2, replay: 1, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 2, replay: 1, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 2, replay: 1, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 2, replay: 2, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 2, replay: 2, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: false, nodes: 2, snapshots: 2, replay: 2, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 0, replay: 0, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 0, replay: 0, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 0, replay: 0, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 0, replay: 1, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 0, replay: 1, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 0, replay: 1, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 0, replay: 2, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 0, replay: 2, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 0, replay: 2, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 1, replay: 0, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 1, replay: 0, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 1, replay: 0, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 1, replay: 1, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 1, replay: 1, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 1, replay: 1, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 1, replay: 2, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 1, replay: 2, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 1, replay: 2, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 2, replay: 0, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 2, replay: 0, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 2, replay: 0, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 2, replay: 1, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 2, replay: 1, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 2, replay: 1, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 2, replay: 2, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 2, replay: 2, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 0, snapshots: 2, replay: 2, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 0, replay: 0, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 0, replay: 0, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 0, replay: 0, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 0, replay: 1, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 0, replay: 1, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 0, replay: 1, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 0, replay: 2, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 0, replay: 2, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 0, replay: 2, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 1, replay: 0, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 1, replay: 0, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 1, replay: 0, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 1, replay: 1, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 1, replay: 1, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 1, replay: 1, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 1, replay: 2, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 1, replay: 2, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 1, replay: 2, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 2, replay: 0, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 2, replay: 0, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 2, replay: 0, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 2, replay: 1, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 2, replay: 1, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 2, replay: 1, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 2, replay: 2, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 2, replay: 2, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 1, snapshots: 2, replay: 2, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 0, replay: 0, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 0, replay: 0, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 0, replay: 0, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 0, replay: 1, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 0, replay: 1, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 0, replay: 1, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 0, replay: 2, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 0, replay: 2, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 0, replay: 2, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 1, replay: 0, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 1, replay: 0, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 1, replay: 0, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 1, replay: 1, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 1, replay: 1, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 1, replay: 1, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 1, replay: 2, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 1, replay: 2, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 1, replay: 2, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 2, replay: 0, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 2, replay: 0, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 2, replay: 0, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 2, replay: 1, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 2, replay: 1, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 2, replay: 1, fork_free: 2 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 2, replay: 2, fork_free: 0 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 2, replay: 2, fork_free: 1 }));
+    println!("{}", classify(Observation { reliable: true, nodes: 2, snapshots: 2, replay: 2, fork_free: 2 }));
+}
