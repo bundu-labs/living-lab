@@ -1,0 +1,36 @@
+[package]
+name = "bl-010"
+description = "BL-010: bounded neural signal, Mzizi policy, sealed Cell and SiafuDB memory feedback"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "Apache-2.0"
+publish = false
+default-run = "bl-010"
+
+[workspace]
+
+[dependencies]
+siafudb-cell = { git = "https://github.com/siafuDB/cell", rev = "c0e301be9b4623c8e5d0526cc1da210373e10b14" }
+siafudb-core = { git = "https://github.com/siafuDB/siafudb", rev = "79775a5df1afa345221b9dccead12e6c5a2d4069" }
+ntl-core = { git = "https://github.com/siafuDB/ntl", rev = "d49a885103008bc5c8cc877635e52833811fe48f" }
+ntl-net = { git = "https://github.com/siafuDB/ntl", rev = "d49a885103008bc5c8cc877635e52833811fe48f" }
+siafudb-gsp = { git = "https://github.com/siafuDB/siafudb", rev = "79775a5df1afa345221b9dccead12e6c5a2d4069" }
+# Exactly the GSP revision the pinned SiafuDB workspace depends on.
+gsp-relay = { git = "https://github.com/siafuDB/siafudb-gsp", rev = "5455b11f86ddcf27c4bc4b618176a20578b4b726" }
+gsp-wire = { git = "https://github.com/siafuDB/siafudb-gsp", rev = "5455b11f86ddcf27c4bc4b618176a20578b4b726" }
+blake3 = "1"
+hex = "0.4"
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "time"] }
+
+[profile.dev]
+debug = 0
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"

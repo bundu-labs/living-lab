@@ -1,0 +1,77 @@
+name: BL-010 neural proof
+
+on:
+  pull_request:
+    paths: ["experiments/BL-010/**", ".github/workflows/bl-010.yml"]
+  push:
+    branches: [main]
+    paths: ["experiments/BL-010/**", ".github/workflows/bl-010.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: experiment / BL-010
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: mzizi-dev/mzizi
+          ref: 52cc7c07680825d6a1ed1581df87f6eb3053f343
+          path: .probe-mzizi
+          persist-credentials: false
+      - name: Capture real synthetic experiment, including failures
+        run:
+          bash experiments/BL-010/capture.sh "$GITHUB_WORKSPACE/.probe-mzizi"
+          "$RUNNER_TEMP/bl-010"
+      - name: Validate the result schema
+        run:
+          cargo run --locked -p living-lab-runner -- validate
+          "$RUNNER_TEMP/bl-010/results"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bl-010-results
+          path: ${{ runner.temp }}/bl-010
+          if-no-files-found: error
+      # Negative experimental findings are valid; compiler/build infrastructure failures still fail CI.
+      - name: Verify the build and lint infrastructure ran
+        run: test -f "$RUNNER_TEMP/bl-010/evidence/build-ok"
+
+  publish:
+    name: Release validated BL-010 results
+    needs: [probe]
+    if:
+      ${{ always() && github.ref == 'refs/heads/main' && (github.event_name ==
+      'push' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bl-010-results
+          path: ${{ runner.temp }}/bl-010
+      - name:
+          Publish append-only result release (positive, negative or
+          inconclusive)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/bl-010"
+          record=$(find results -type f -name '*.json' -print -quit)
+          test -n "$record"
+          status=$(jq -er .status "$record")
+          tar -czf "$RUNNER_TEMP/bl-010-results.tar.gz" evidence results
+          tag="bl-010-results-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+            --title "BL-010 experiment result: $status ($GITHUB_RUN_ID)" \
+            --notes "Synthetic research evidence. Outcome: $status. Source and full schema-valid evidence bundle attached; no production data. CI: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID." \
+            "$RUNNER_TEMP/bl-010-results.tar.gz" "$record"
