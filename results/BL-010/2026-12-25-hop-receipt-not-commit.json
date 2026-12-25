@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "BL-010",
+  "run_id": "BL-010-2026-12-25-hop-receipt-not-commit",
+  "title": "A hop-local transport receipt is not durable memory confirmation",
+  "run_at": "2026-12-25T13:35:13Z",
+  "status": "negative",
+  "source_revisions": [
+    {
+      "repository": "bundu-labs/living-lab",
+      "revision": "413671f954da982e6c9fb6fb32ded26dcd75f484",
+      "description": "Experiment source under test"
+    },
+    {
+      "repository": "siafuDB/siafudb",
+      "revision": "79775a5df1afa345221b9dccead12e6c5a2d4069",
+      "description": "Native graph and SyncedDb"
+    },
+    {
+      "repository": "siafuDB/cell",
+      "revision": "c0e301be9b4623c8e5d0526cc1da210373e10b14",
+      "description": "Draft Cell prototype"
+    },
+    {
+      "repository": "siafuDB/ntl",
+      "revision": "d49a885103008bc5c8cc877635e52833811fe48f",
+      "description": "Real signed TCP transport (repository transferred, same commit)"
+    },
+    {
+      "repository": "siafuDB/siafudb-gsp",
+      "revision": "5455b11f86ddcf27c4bc4b618176a20578b4b726",
+      "description": "Actual production-pin GSP wire/relay"
+    },
+    {
+      "repository": "mzizi-dev/mzizi",
+      "revision": "52cc7c07680825d6a1ed1581df87f6eb3053f343",
+      "description": "Compiler and driver from source"
+    }
+  ],
+  "environment": {
+    "os": "macOS 27.2.1",
+    "arch": "aarch64",
+    "toolchain": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "notes": "Apple silicon local loopback; five exploratory replica runs concurrent, others sequential. Not a performance benchmark."
+  },
+  "methodology": "Run the exact pinned compiler and Rust probes against synthetic Cells, actual loopback NTL and GSP relay. Capture gross outcomes and retain diagnostic logs; temporary file system paths are redacted. Exploratory iterations were retained, including before the narrow lint refactor and repository transfer. Final source-pinned capture executed both binaries and the real compiler.",
+  "expected": "If an NTL hop receipt alone were sufficient to acknowledge storage, application rejections and storage failure would not be counted as delivered.",
+  "observed": "In the final eight-case loop the sender recorded eight delivered, zero rejected NTL hop receipts. Only two new Cells committed, one replay was deduplicated, and five cases were rejected or failed at the application layer. Aggregate receipts are not per-ID correlated by the public runtime event. The separate signed application result distinguished these outcomes, matching the protocol\u2019s documented hop-local semantics. The proposed receipt-only shortcut is false, not a defect in NTL.",
+  "evidence": [
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/final-replica.json",
+      "description": "Eight correlated application outcomes and separate aggregate hop receipt counts",
+      "sha256": "99e27c7fee56a588e8c87b91359b6d17f737668f05b72a3e67c96c9850946b09"
+    }
+  ],
+  "limitations": [
+    "The receipt-only hypothesis is an intentionally rejected design shortcut; NTL specifies hop-local receipts.",
+    "One local bounded test; not an audit or proof of global transport reliability.",
+    "ReceiptApplied exposes no signal ID, so the totals are aggregate."
+  ],
+  "synthetic_data_only": true
+}

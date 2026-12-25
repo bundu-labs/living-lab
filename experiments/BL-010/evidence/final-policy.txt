@@ -1,0 +1,4 @@
+0:false
+49:false
+50:true
+100:true

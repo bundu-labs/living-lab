@@ -1,0 +1,14 @@
+## Synthetic fixed-fixture policy, not a production host adapter.
+## A score at least 50 is admitted; Rust independently checks the four boundaries.
+program neural_admission
+  fn main
+    print("0:{admit(0)}")
+    print("49:{admit(49)}")
+    print("50:{admit(50)}")
+    print("100:{admit(100)}")
+  end fn main
+
+  fn admit(score: int): bool
+    return score >= 50
+  end fn admit
+end program neural_admission

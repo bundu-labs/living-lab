@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "BL-010",
+  "run_id": "BL-010-2026-12-25-neural-loop",
+  "title": "Neural loop, real reconnect and GSP transport passed bounded local probes",
+  "run_at": "2026-12-25T13:35:13Z",
+  "status": "positive",
+  "source_revisions": [
+    {
+      "repository": "bundu-labs/living-lab",
+      "revision": "413671f954da982e6c9fb6fb32ded26dcd75f484",
+      "description": "Experiment source under test"
+    },
+    {
+      "repository": "siafuDB/siafudb",
+      "revision": "79775a5df1afa345221b9dccead12e6c5a2d4069",
+      "description": "Native graph and SyncedDb"
+    },
+    {
+      "repository": "siafuDB/cell",
+      "revision": "c0e301be9b4623c8e5d0526cc1da210373e10b14",
+      "description": "Draft Cell prototype"
+    },
+    {
+      "repository": "siafuDB/ntl",
+      "revision": "d49a885103008bc5c8cc877635e52833811fe48f",
+      "description": "Real signed TCP transport (repository transferred, same commit)"
+    },
+    {
+      "repository": "siafuDB/siafudb-gsp",
+      "revision": "5455b11f86ddcf27c4bc4b618176a20578b4b726",
+      "description": "Actual production-pin GSP wire/relay"
+    },
+    {
+      "repository": "mzizi-dev/mzizi",
+      "revision": "52cc7c07680825d6a1ed1581df87f6eb3053f343",
+      "description": "Compiler and driver from source"
+    }
+  ],
+  "environment": {
+    "os": "macOS 27.2.1",
+    "arch": "aarch64",
+    "toolchain": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "notes": "Apple silicon local loopback; five exploratory replica runs concurrent, others sequential. Not a performance benchmark."
+  },
+  "methodology": "Run the exact pinned compiler and Rust probes against synthetic Cells, actual loopback NTL and GSP relay. Capture gross outcomes and retain diagnostic logs; temporary file system paths are redacted. Exploratory iterations were retained, including before the narrow lint refactor and repository transfer. Final source-pinned capture executed both binaries and the real compiler.",
+  "expected": "Every bounded admission and durability check, actual socket cut and replay and sealed GSP relay replay/convergence holds.",
+  "observed": "Ten bounded signal loops passed all 80 case checks; nine local two-replica runs passed actual socket cut, offline persistence, reconnected replay and verified equal memory. Six GSP bridge runs passed real relay reopen, duplicate ACK, bidirectional sealed Cell replication and zero outstanding/dropped/rejected operations. The final signed-source capture passed all three stages at the canonical new NTL URL.",
+  "evidence": [
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/final-replica.json",
+      "description": "Final signed-code run: actual two-node neural loop and actual socket-cut replay",
+      "sha256": "99e27c7fee56a588e8c87b91359b6d17f737668f05b72a3e67c96c9850946b09"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/final-gsp.json",
+      "description": "Final signed-code run: three real NTL nodes and real GSP directory relay",
+      "sha256": "d443c1de2783ef873a8140093f35bc30276c94ebf36344affc50cedfc13f43d2"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/final-policy.txt",
+      "description": "Actual pinned Mzizi driver output for four boundary cases",
+      "sha256": "f4768838bc69de03753acdbb0a8ccbf70fa2abe38b30ddfb948c6db651bf8bfb"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/run-manifest.json",
+      "description": "All ten loop records, nine replica records and six bridge records, each individually hashed",
+      "sha256": "809820ee6ec4b2b9a62e49f1f51b6f5609648e733ea7397da9e78c7115a8a778"
+    }
+  ],
+  "limitations": [
+    "Synthetic local loopback; not real device/cloud WAN or a reliability estimate.",
+    "Application bridge authorization is provisioned out of band; not production GSPN authentication.",
+    "The current record Cell prototype is not the target whole-cell envelope.",
+    "NTL uses MemoryStore; persistent learning, power loss and multi-writer adversarial convergence are not proved.",
+    "Fixed-fixture Mzizi output is not dynamic Rust interop or a competitive held-out benchmark."
+  ],
+  "synthetic_data_only": true
+}

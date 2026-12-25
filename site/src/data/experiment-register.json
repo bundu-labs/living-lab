@@ -63,5 +63,13 @@
     "summary": "The same synthetic classifier written in Mzizi and in Rust, compared on correctness and effort.",
     "phase": "reported",
     "issue": 17
+  },
+  {
+    "id": "BL-010",
+    "title": "Neural memory and GSP over OpenNTL",
+    "summary": "Signed signals, Mzizi policy, sealed memory, local replica reconnect/replay and real persistent GSP relay.",
+    "phase": "reported",
+    "issue": 40,
+    "note": "Bounded local proof only; subsequent schema-validated results are released in the laboratory GitHub releases."
   }
 ]

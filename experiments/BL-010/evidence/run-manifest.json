@@ -1,0 +1,108 @@
+{
+  "stage1_runs": 10,
+  "stage1_cases": 80,
+  "stage1_passed": 10,
+  "stage2_runs": 9,
+  "stage2_passed": 9,
+  "stage3_runs": 6,
+  "stage3_passed": 6,
+  "notes": "First run stage1 only. Exploratory runs preceded minor helper-struct lint refactor and canonical URL transfer (identical NTL revision). Final capture used the exact signed experiment commit. No excluded runs. Only transient filesystem paths redacted.",
+  "records": [
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/exploratory-01-replica.json",
+      "description": "Local raw JSON, temporary paths redacted",
+      "sha256": "5414e8f69d2b6cab17cd5d65b152ac5632ad2ca48ee45b9dd8737dc2bfa8a678"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/exploratory-02-replica.json",
+      "description": "Local raw JSON, temporary paths redacted",
+      "sha256": "1512386b525337e68475dabad5d4d37bb93c98cfc767fa4aae7774912c06223b"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/exploratory-03-replica.json",
+      "description": "Local raw JSON, temporary paths redacted",
+      "sha256": "2a40452b1ef30bc3b011fc7382923cd970f4c8300d8e7d3cfae64110769c1b37"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/exploratory-04-replica.json",
+      "description": "Local raw JSON, temporary paths redacted",
+      "sha256": "bec93ae326b20092b40a9129aa55f4c30325e2290fdb2b08e6e7b4bdfefc56a1"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/exploratory-05-replica.json",
+      "description": "Local raw JSON, temporary paths redacted",
+      "sha256": "f209ab84ff276da8b2560d360b46a4c13e458d4cd79af01887c512410a5e45f2"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/exploratory-06-replica.json",
+      "description": "Local raw JSON, temporary paths redacted",
+      "sha256": "aa6cba1a924d6ecdab64e5ff31c6453a8cbe10b5762defe8a1122658c92903a8"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/exploratory-07-replica.json",
+      "description": "Local raw JSON, temporary paths redacted",
+      "sha256": "9d58e29928637f8ae0a41467961b9661687f0610114d20b97da7b396d35be1cb"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/exploratory-08-replica.json",
+      "description": "Local raw JSON, temporary paths redacted",
+      "sha256": "514fc51c6ed3cdd8b15fc11efaffb6c697bde1b214eb3bc1bab0289b4b4b4c4b"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/exploratory-09-replica.json",
+      "description": "Local raw JSON, temporary paths redacted",
+      "sha256": "30db66dfb268667cf78bb6acd29dcfbcf583c39dfe4d2bfc40afeb2fe81d0c9d"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/final-replica.json",
+      "description": "Local raw JSON, temporary paths redacted",
+      "sha256": "99e27c7fee56a588e8c87b91359b6d17f737668f05b72a3e67c96c9850946b09"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/exploratory-01-gsp.json",
+      "description": "Local raw JSON, temporary paths redacted",
+      "sha256": "d443c1de2783ef873a8140093f35bc30276c94ebf36344affc50cedfc13f43d2"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/exploratory-02-gsp.json",
+      "description": "Local raw JSON, temporary paths redacted",
+      "sha256": "d443c1de2783ef873a8140093f35bc30276c94ebf36344affc50cedfc13f43d2"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/exploratory-03-gsp.json",
+      "description": "Local raw JSON, temporary paths redacted",
+      "sha256": "d443c1de2783ef873a8140093f35bc30276c94ebf36344affc50cedfc13f43d2"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/exploratory-04-gsp.json",
+      "description": "Local raw JSON, temporary paths redacted",
+      "sha256": "d443c1de2783ef873a8140093f35bc30276c94ebf36344affc50cedfc13f43d2"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/exploratory-05-gsp.json",
+      "description": "Local raw JSON, temporary paths redacted",
+      "sha256": "d443c1de2783ef873a8140093f35bc30276c94ebf36344affc50cedfc13f43d2"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-010/evidence/final-gsp.json",
+      "description": "Local raw JSON, temporary paths redacted",
+      "sha256": "d443c1de2783ef873a8140093f35bc30276c94ebf36344affc50cedfc13f43d2"
+    }
+  ]
+}

@@ -15,6 +15,7 @@ Every experiment has a tracking issue; results are published whatever they show.
 - BL-003: [Cell persistence and portability](experiments/BL-003/README.md). A synthetic Cell between a file and a SiafuDB row.
 - BL-004: [post-quantum encryption and integrity](experiments/BL-004/README.md). Round trips, damage and downgrades.
 - BL-008: [OpenNTL adaptive communication](experiments/BL-008/README.md). OpenNTL next to plain HTTP on emulated poor and interrupted links.
+- BL-010: [Neural memory and GSP over OpenNTL](experiments/BL-010/README.md). Real compiled policy, sealed graph memory, local replica reconnect and real GSP relay; [tracking issue #40](https://github.com/bundu-labs/living-lab/issues/40). Future main-branch or manually dispatched result runs publish append-only [evidence releases](https://github.com/bundu-labs/living-lab/releases), including negative and inconclusive results.
 - BL-005, BL-006, BL-007 and BL-009: described in issues #13, #14, #15 and #17. No results until they have run.
 
 The interactive two-browser demo is not live yet (see issue #5).
