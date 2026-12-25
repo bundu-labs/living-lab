@@ -1,0 +1,2 @@
+   Compiling mzizi-lang-compiler v0.0.0 (/var/folders/p1/5ryg34_d4dqb5gvl47rjcsl00000gn/T/bl009-54bkmyj7/compiler)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.34s

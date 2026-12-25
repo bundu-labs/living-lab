@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "BL-009",
+  "run_id": "BL-009-2026-12-25-authoring-comparison",
+  "title": "Mzizi versus Rust authoring productivity remains inconclusive",
+  "run_at": "2026-12-25T13:31:08Z",
+  "status": "inconclusive",
+  "source_revisions": [
+    {
+      "repository": "mzizi-dev/mzizi",
+      "revision": "52cc7c07680825d6a1ed1581df87f6eb3053f343",
+      "description": "Pinned compiler source and its native mz-driver binary"
+    },
+    {
+      "repository": "bundu-labs/living-lab",
+      "revision": "34b4a481f37d99c92cb12c30b517b0fbb48815c2",
+      "description": "Signed experiment harness, fixture table and both implementations"
+    }
+  ],
+  "environment": {
+    "os": "macOS 27.2.1 (26B131)",
+    "arch": "arm64",
+    "toolchain": "rustc 1.100.0, cargo 1.100.0, Python 3.9.6; Mzizi phase-0 driver, protocol 1",
+    "notes": "Native execution on local Mac; no WASM, UI, browser or real network test."
+  },
+  "methodology": "Same execution harness and public synthetic fixtures as the native-classification result, without a controlled independent authoring study. This record declares the unmeasured comparison inconclusive, rather than assigning fabricated counts.",
+  "expected": "An independently controlled, identical-task authoring protocol records comparable tokens, iterations and escaped defects for each language.",
+  "observed": "This session did not independently randomize or meter authorship. Both programs agree on the synthetic fixtures, but tokens and iterations are null/unmeasured, and no comparable escaped-defect sample exists. The Mzizi contract command evaluated zero clauses. There is no valid comparative productivity result.",
+  "evidence": [
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-009/fixtures.tsv",
+      "description": "Shared public synthetic input and expected labels",
+      "sha256": "b0b4e4946ebfb6814e516e274d120a15194a28d3f537a6155312799d38c7423a"
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-009/evidence/comparison.json",
+      "description": "Exact per-case expected, Mzizi and Rust outputs plus aggregate counts",
+      "sha256": "e537118cb8ee4136d54140b0bde2620daabc3ba2e85503b91a7364143190de8d"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/compiler-build.exit.txt",
+      "description": "Raw compiler-build exit txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/compiler-build.stderr.txt",
+      "description": "Raw compiler-build stderr txt",
+      "sha256": "4901901b47ed70f8d91eb3cbc323fc3f4a3bec70ecd44a1a3aa664ba823e84c3"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/compiler-build.stdout.txt",
+      "description": "Raw compiler-build stdout txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/compiler-version.exit.txt",
+      "description": "Raw compiler-version exit txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/compiler-version.stderr.txt",
+      "description": "Raw compiler-version stderr txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/compiler-version.stdout.txt",
+      "description": "Raw compiler-version stdout txt",
+      "sha256": "840a9d3432258b22e75c1bf9e45e718737a07b6264a1eed3952100f60af86c2a"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/environment.txt",
+      "description": "Measured local environment",
+      "sha256": "d679e90ec1617e6c28bcd7783ed932bac4221fefba309c5439fffb9597364cc3"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/generated.mz.txt",
+      "description": "Exact Mzizi source fed to the compiler",
+      "sha256": "59a566158f21aea23f487f05a3df2a01c302c8db72ce1c7a16ef8cf5568c71d5"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/generated.rs.txt",
+      "description": "Exact handwritten Rust source with fixture calls",
+      "sha256": "bd4631b05b5aa49303f2081b3e1b1f32119685ed319d49a6379c1835f9d4a1e1"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/mz-check.exit.txt",
+      "description": "Raw mz-check exit txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/mz-check.stderr.txt",
+      "description": "Raw mz-check stderr txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/mz-check.stdout.txt",
+      "description": "Raw mz-check stdout txt",
+      "sha256": "f4e106a84aaeff2c6870384f06855f8815675217b8191138d3a5248c67ba9c6a"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/mz-contract.exit.txt",
+      "description": "Raw mz-contract exit txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/mz-contract.stderr.txt",
+      "description": "Raw mz-contract stderr txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/mz-contract.stdout.txt",
+      "description": "Raw mz-contract stdout txt",
+      "sha256": "3007ee045e6988605d2219ed6dd89a35f91f0cad1d4575dc8fee511094e1f356"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/mz-run.exit.txt",
+      "description": "Raw mz-run exit txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/mz-run.stderr.txt",
+      "description": "Raw mz-run stderr txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/mz-run.stdout.txt",
+      "description": "Raw mz-run stdout txt",
+      "sha256": "2f56529bc103e8e6f9c2b1714916c65ddc420b24be8849eca08c00318f51d7c4"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/run-at.txt",
+      "description": "UTC run timestamp",
+      "sha256": "003d7ac13276593542e872d8769c02a647fb7cdec17d6f8f15e98fbaf31e3b0f"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/rust-build.exit.txt",
+      "description": "Raw rust-build exit txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/rust-build.stderr.txt",
+      "description": "Raw rust-build stderr txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/rust-build.stdout.txt",
+      "description": "Raw rust-build stdout txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/rust-run.exit.txt",
+      "description": "Raw rust-run exit txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/rust-run.stderr.txt",
+      "description": "Raw rust-run stderr txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "log",
+      "location": "experiments/BL-009/evidence/rust-run.stdout.txt",
+      "description": "Raw rust-run stdout txt",
+      "sha256": "2f56529bc103e8e6f9c2b1714916c65ddc420b24be8849eca08c00318f51d7c4"
+    }
+  ],
+  "limitations": [
+    "No matched model/token budget or independent prompt replicates; no fair productivity inference.",
+    "No usable escaped-defect measurement from a single co-authored session.",
+    "Phase 0 held-out benchmark is explicitly excluded, and neither its tasks nor its scores were accessed."
+  ],
+  "synthetic_data_only": true
+}
