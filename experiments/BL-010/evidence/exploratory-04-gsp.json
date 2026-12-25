@@ -1,0 +1,38 @@
+{
+  "experiment": "BL-010-stage3",
+  "passed": true,
+  "three_signed_ntl_nodes_connected": true,
+  "real_gsp_relay": "DirStore Fsync::Always",
+  "relay_reopened_and_duplicate_ack_equal": true,
+  "first_cell_replicated": true,
+  "device_cells": 2,
+  "cloud_cells": 2,
+  "snapshot_reopened_signed_bytes_match": true,
+  "device_status": {
+    "outbox": 0,
+    "pending": 0,
+    "rejected": 0,
+    "dropped_local": 0,
+    "skipped_remote": 0,
+    "cursor": 4,
+    "clean": true
+  },
+  "cloud_status": {
+    "outbox": 0,
+    "pending": 0,
+    "rejected": 0,
+    "dropped_local": 0,
+    "skipped_remote": 0,
+    "cursor": 4,
+    "clean": true
+  },
+  "plaintext_marker_absent_in_frames": true,
+  "plaintext_marker_absent_in_relay_files": true,
+  "limitations": [
+    "fixture token authorized out of band",
+    "no production GSPN auth",
+    "clean core reopen not abrupt power loss",
+    "no WAN or real devices",
+    "synthetic data only; no key material logged"
+  ]
+}

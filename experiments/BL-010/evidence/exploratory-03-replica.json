@@ -1,0 +1,167 @@
+{
+  "experiment": "BL-010",
+  "synthetic_data_only": true,
+  "transport": "real NTL loopback TCP",
+  "mzizi_policy_matches_rust_oracle": true,
+  "mzizi_policy": {
+    "0": false,
+    "49": false,
+    "50": true,
+    "100": true
+  },
+  "connected": true,
+  "cases": [
+    {
+      "case": "policy boundary below",
+      "expected": "policy_rejected",
+      "actual": "policy_rejected",
+      "ack_matches": true,
+      "reopen_verified": false,
+      "graph_count": 0,
+      "expected_graph_count": 0,
+      "elapsed_ms": 2112,
+      "error": null,
+      "passed": true
+    },
+    {
+      "case": "valid boundary",
+      "expected": "committed",
+      "actual": "committed",
+      "ack_matches": true,
+      "reopen_verified": true,
+      "graph_count": 1,
+      "expected_graph_count": 1,
+      "elapsed_ms": 2241,
+      "error": null,
+      "passed": true
+    },
+    {
+      "case": "same signed Cell, new signal",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "ack_matches": true,
+      "reopen_verified": true,
+      "graph_count": 1,
+      "expected_graph_count": 1,
+      "elapsed_ms": 2141,
+      "error": null,
+      "passed": true
+    },
+    {
+      "case": "same ID, changed signed content",
+      "expected": "conflict",
+      "actual": "conflict",
+      "ack_matches": true,
+      "reopen_verified": false,
+      "graph_count": 1,
+      "expected_graph_count": 1,
+      "elapsed_ms": 2087,
+      "error": null,
+      "passed": true
+    },
+    {
+      "case": "tampered Cell in valid NTL signal",
+      "expected": "invalid_cell",
+      "actual": "invalid_cell",
+      "ack_matches": true,
+      "reopen_verified": false,
+      "graph_count": 1,
+      "expected_graph_count": 1,
+      "elapsed_ms": 2101,
+      "error": null,
+      "passed": true
+    },
+    {
+      "case": "valid seal from untrusted owner",
+      "expected": "untrusted_owner",
+      "actual": "untrusted_owner",
+      "ack_matches": true,
+      "reopen_verified": false,
+      "graph_count": 1,
+      "expected_graph_count": 1,
+      "elapsed_ms": 2119,
+      "error": null,
+      "passed": true
+    },
+    {
+      "case": "real database open failure",
+      "expected": "storage_failure",
+      "actual": "storage_failure",
+      "ack_matches": true,
+      "reopen_verified": false,
+      "graph_count": 1,
+      "expected_graph_count": 1,
+      "elapsed_ms": 2095,
+      "error": "engine error: GRAFEO-X001: Internal error: cannot inspect <synthetic-temp>/not-a-directory/cannot-open.siafu.migrating: Not a directory (os error 20)",
+      "passed": true
+    },
+    {
+      "case": "recovery with new valid Cell",
+      "expected": "committed",
+      "actual": "committed",
+      "ack_matches": true,
+      "reopen_verified": true,
+      "graph_count": 2,
+      "expected_graph_count": 2,
+      "elapsed_ms": 2183,
+      "error": null,
+      "passed": true
+    }
+  ],
+  "hop_receipts_aggregate": {
+    "sender_delivered": 8,
+    "sender_rejected": 0,
+    "receiver_delivered": 8,
+    "receiver_rejected": 0
+  },
+  "bounded_loop_passed": true,
+  "two_local_replicas": {
+    "passed": true,
+    "originally_connected": true,
+    "actual_socket_cut_observed": true,
+    "local_verified_before_reconnect": true,
+    "cloud_count_while_disconnected": 0,
+    "initial_pending": 1,
+    "reconnected": true,
+    "first": {
+      "case": "offline observation delivered on reconnect",
+      "expected": "committed",
+      "actual": "committed",
+      "ack_matches": true,
+      "reopen_verified": true,
+      "graph_count": 1,
+      "expected_graph_count": 1,
+      "elapsed_ms": 2181,
+      "error": null,
+      "passed": true
+    },
+    "pending_after_unrecorded_ack": 1,
+    "retry": {
+      "case": "retry after application ACK not recorded",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "ack_matches": true,
+      "reopen_verified": true,
+      "graph_count": 1,
+      "expected_graph_count": 1,
+      "elapsed_ms": 2130,
+      "error": null,
+      "passed": true
+    },
+    "final_pending": 0,
+    "device_count": 1,
+    "cloud_count": 1,
+    "reopened_signed_bytes_match": true,
+    "observed_transport_synapse_weight_before": 0.10000000149011612,
+    "observed_transport_synapse_weight_after": 0.15000000596046448
+  },
+  "not_tested": [
+    "GSP over NTL",
+    "real device/cloud WAN and multi-writer convergence",
+    "production NTL NodeStore adapter",
+    "whole-cell lifecycle",
+    "post-quantum",
+    "dynamic Mzizi host bindings",
+    "global learning or biological brain equivalence"
+  ]
+}
