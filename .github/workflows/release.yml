@@ -1,0 +1,63 @@
+# Releases and what goes live (owner, 2026-12-26).
+#
+# - A merge to main is tagged as the next PATCH by itself. Vercel builds it
+#   once, at its own preview address. It does not go live.
+# - A MINOR or a MAJOR is made by hand, and only that goes live. Either run
+#   this workflow with bump: minor or major, or push a tag that ends in .0,
+#   such as v0.5.0 (publishing a release with a new tag on GitHub does that).
+# - An urgent fix goes live the same way: release a minor.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v[0-9]*.[0-9]*.0']
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 'What to release from main. A minor or a major goes live, a patch does not.'
+        required: true
+        type: choice
+        options: [minor, major, patch]
+        default: minor
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      pull-requests: read
+    uses: nyuchi/.github/.github/workflows/reusable-trunk-release.yml@47bfa5e30d9710db9af02b266b5370c461732a35  # v0.55.0
+    with:
+      bump: ${{ inputs.bump || 'patch' }}
+
+  go-live:
+    name: Go live
+    needs: release
+    if: >-
+      !cancelled() &&
+      (github.ref_type == 'tag' ||
+       (github.event_name == 'workflow_dispatch' && inputs.bump != 'patch' &&
+        needs.release.result == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: go-live
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Only a commit on main can go live
+        run: git merge-base --is-ancestor HEAD origin/main
+      - name: Put this release live on Vercel
+        run: SHA="$(git rev-parse HEAD)" bash .github/scripts/vercel-go-live.sh
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TEAM_ID: team_YEc5CHcy4LJ0pL25ug6b55pb
+          VERCEL_PROJECTS: bundu-living-lab
+          REPO: ${{ github.repository }}
