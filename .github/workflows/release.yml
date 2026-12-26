@@ -1,0 +1,19 @@
+# Every merge to main is tagged as the next PATCH, whatever its title. A patch
+# is built by Vercel at its own address and does not go live. A MINOR or a
+# MAJOR is made by hand in go-live.yml, and only that goes live (org rule,
+# 2026-12-26). The versioning policy lives in nyuchi/.github.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    permissions:
+      contents: write
+      pull-requests: read
+    uses: nyuchi/.github/.github/workflows/reusable-trunk-release.yml@2aa306a81eb78a689ea816d1f99540a784facbb4  # v0.60.1
