@@ -71,6 +71,11 @@ go_live() {
     fi
     sleep 15
   done
+  # The same tag can arrive twice (by hand and from a run); once is enough.
+  if [ "$(api GET "/v9/projects/${project}" | jq -r '.targets.production.id // empty')" = "$id" ]; then
+    echo "${project}: ${id} is already live."
+    return 0
+  fi
   api POST "/v10/projects/${project}/promote/${id}" '{}' >/dev/null || return 1
   echo "${project}: ${id} is going live." | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
 }
