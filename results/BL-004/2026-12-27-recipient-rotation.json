@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "BL-004",
+  "run_id": "BL-004-2026-12-27-recipient-rotation",
+  "title": "Recipient rotation preserved access for the retained reader in all five file sizes",
+  "run_at": "2026-12-27T12:01:32Z",
+  "status": "positive",
+  "source_revisions": [
+    {
+      "repository": "bundu-labs/age-hybrid",
+      "revision": "d201a00d308c5b6623d001f345cde19044ef3c77",
+      "description": "bundu-age-hybrid 0.2.4, main"
+    },
+    {
+      "repository": "bundu-labs/living-lab",
+      "revision": "ce9f685b157f0335fab639c662592217a60e69df",
+      "description": "Experiment source on PR 45, tested in merge commit 824505c3d7d8747cac6c725a6589deb41dbe8876"
+    }
+  ],
+  "environment": {
+    "os": "Ubuntu 26.04.1 LTS (GitHub-hosted ubuntu-latest)",
+    "arch": "x86_64",
+    "toolchain": "rustc 1.100.0"
+  },
+  "methodology": "experiments/BL-004: round trips of 14 sizes from 0 bytes to 16 MiB to one and three recipients; every bit of a small file flipped, and the chunk edges and 2,000 positions of a three-chunk file; the small file cut at every length; chunks swapped, dropped, repeated and appended; downgrades, including a file whose writer went round the library's rule against mixing key types. The implementation's own tests against the C2SP age vectors and Go age 1.3.2 were run at the same revision. Seal files of 0, 160, 65535, 65536 and 65537 bytes for A and B, then reseal for C and B. Try all three readers on both files and compare exact bytes. Check decrypted bytes in each timing control.",
+  "expected": "Every round trip returns the same bytes. Every damaged, cut or rearranged file ends in an error without a panic and releases nothing but a true beginning of the original. Every downgrade is refused. Only the listed recipients recover the exact input. Excluded readers receive an error and zero bytes.",
+  "observed": "All 21,303 checks passed, including 30 rotation cases. B read both snapshots. A could still read the original and C could only read the new file. All 109 runnable vectors passed, including 18 hybrid vectors. Go age interoperability passed. For 1,000 bytes the hybrid file added 1,659 bytes compared with 200 for X25519. Median encryption and decryption took 74 and 142 microseconds for hybrid, 87 and 88 for X25519. For 16 MiB the corresponding medians were 20,062 and 20,595 microseconds for hybrid, 19,617 and 20,179 for X25519.",
+  "evidence": [
+    {
+      "kind": "ci-run",
+      "location": "https://github.com/bundu-labs/living-lab/actions/runs/52105173633",
+      "description": "Jobs \"experiment / BL-004\" and \"experiment / BL-004 published vectors and Go age\"."
+    },
+    {
+      "kind": "artifact",
+      "location": "experiments/BL-004/evidence/2026-12-27-rotation.json",
+      "description": "Experiment JSON extracted from the job log with timestamps removed.",
+      "sha256": "e26f296ab3d59a7672ceba289090dd895f9a25a1c9bed37b7d97f63006e702d1"
+    }
+  ],
+  "limitations": [
+    "This does not show that the construction is secure. That needs cryptographic review, and the crate's README says no human cryptographer has reviewed it.",
+    "Synthetic keys and payloads. Side channels, key storage and randomness were not tested.",
+    "Times come from one shared server, not a phone.",
+    "GSP's post-quantum signatures, the second subject in the tracking issue, were not tested.",
+    "Resealing does not revoke access to earlier copies. These checks do not cover Cell ownership or database recovery."
+  ],
+  "synthetic_data_only": true,
+  "supersedes": [
+    "BL-004-2026-12-24-age-hybrid"
+  ]
+}
