@@ -351,6 +351,31 @@ fn downgrade(id: &Identity) -> Fallible<Check> {
     Ok(check)
 }
 
+/// Rotate one recipient, retaining a second. Old snapshots remain readable.
+fn rotation(ids: &[Identity; 3]) -> Fallible<Check> {
+    let mut check = Check::new("recipient rotation and historical access");
+    let [old, retained, new] = ids;
+    for size in [0, 160, CHUNK - 1, CHUNK, CHUNK + 1] {
+        let plain = payload(size);
+        for (epoch, first) in [(0, old), (1, new)] {
+            let file = seal(&[&first.to_public(), &retained.to_public()], &plain)?;
+            for (index, id) in ids.iter().enumerate() {
+                let (bytes, end) = open(&file, id);
+                let allowed = index == 1 || index == epoch * 2;
+                let held = if allowed {
+                    matches!(end, End::Whole) && bytes == plain
+                } else {
+                    matches!(end, End::Refused) && bytes.is_empty()
+                };
+                check.case(held, || {
+                    format!("size={size} epoch={epoch} recipient={index} allowed={allowed}")
+                });
+            }
+        }
+    }
+    Ok(check)
+}
+
 fn measurements(id: &Identity) -> Fallible<Value> {
     let hybrid = id.to_public();
     let classical_id = x25519::Identity::generate();
@@ -390,6 +415,9 @@ fn measurements(id: &Identity) -> Fallible<Value> {
                     .decrypt(std::iter::once(by))?
                     .read_to_end(&mut out)?;
                 decrypt.push(started.elapsed().as_micros());
+                if out != plain {
+                    return Err(format!("{kind}: incorrect benchmark output at {size}").into());
+                }
             }
             time.push(json!({
                 "kind": kind,
@@ -413,6 +441,7 @@ fn main() -> Fallible<()> {
         truncation(&ids[0])?,
         rearranged(&ids[0])?,
         downgrade(&ids[0])?,
+        rotation(&ids)?,
     ];
     let record = json!({
         "experiment": "BL-004",
