@@ -46,7 +46,5 @@
     "Resealing does not revoke access to earlier copies. These checks do not cover Cell ownership or database recovery."
   ],
   "synthetic_data_only": true,
-  "supersedes": [
-    "BL-004-2026-12-24-age-hybrid"
-  ]
+  "supersedes": ["BL-004-2026-12-24-age-hybrid"]
 }
