@@ -12,7 +12,7 @@
     "deploy": "wrangler deploy"
   },
   "dependencies": {
-    "@bundu/ui": ">=0.17.0",
+    "@bundu/ui": ">=0.18.0",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.5.2",
     "tailwindcss": "^4.3.3"
