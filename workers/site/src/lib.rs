@@ -100,8 +100,9 @@ fn read(path: &str) -> Reply {
         "/robots.txt" => Reply::new(200, TEXT, pages::ROBOTS),
         "/healthz" => Reply::new(200, JSON, "{\"status\":\"ok\"}"),
         pages::SCHEMA_PATH => Reply::new(200, JSON, pages::SCHEMA),
-        bundu_site::CSS_PATH => Reply::new(200, "text/css; charset=utf-8", bundu_site::CSS)
-            .with("etag", bundu_site::CSS_ETAG),
+        assets::CSS_PATH => {
+            Reply::new(200, "text/css; charset=utf-8", assets::CSS).with("etag", assets::CSS_ETAG)
+        }
         _ => {
             if let Some(raw) = pages::result_file(path) {
                 Reply::new(200, JSON, raw)

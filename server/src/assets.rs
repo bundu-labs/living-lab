@@ -3,6 +3,9 @@
 //! page as" control. Copied byte for byte from bundu-labs/bundu-standards (`src/brand/`,
 //! `src/copy.js`), the same files standards.bundu.org and vocab.bundu.org serve. Never redrawn.
 
+/// The shared stylesheet, its address and its tag, for the servers that send it.
+pub use bundu_site::{CSS, CSS_ETAG, CSS_PATH};
+
 /// `(path, content type, bytes)` for each file.
 pub const FILES: &[(&str, &str, &[u8])] = &[
     (
