@@ -1,8 +1,6 @@
 # Cloudflare Workers
 
-| Directory | Worker            | What it is                                                          |
-| --------- | ----------------- | ------------------------------------------------------------------- |
-| `site/`   | `living-lab-site` | lab.bundu.org: the pages of `server/`, rendered by the same Rust code |
+- `site/` is the Worker `living-lab-site`: lab.bundu.org, rendered by the same Rust code as `server/`.
 
 Both the native server and the Worker call `living_lab_server` for every page, so a change to a page
 changes both. What differs is only the web server around it: axum and tokio on a machine, workers-rs
