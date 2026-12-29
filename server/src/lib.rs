@@ -9,3 +9,4 @@
 pub mod assets;
 pub mod bl001;
 pub mod pages;
+pub mod rerun;

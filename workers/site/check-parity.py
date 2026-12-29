@@ -38,6 +38,9 @@ def main():
     for path in paths:
         (status, headers, body), (w_status, w_headers, w_body) = ask(native, path), ask(worker, path)
         assert w_status == status, f"{path}: {w_status}, native says {status}"
+        # The one thing the Worker adds: the offer to run an open test again.
+        w_body, offers = re.subn(rb'<section id="rerun">.*?</section>', b"", w_body, flags=re.S)
+        assert offers == (path == "/experiments/bl-004"), f"{path}: {offers} offers"
         assert w_body == body, f"{path}: the bytes differ"
         for name in ["content-type", "cache-control", "etag"]:
             assert w_headers.get(name) == headers.get(name), f"{path}: {name}"
