@@ -40,11 +40,10 @@ jobs:
           package-manager-cache: false
       - run: rustup show active-toolchain && rustup target add wasm32-unknown-unknown
       - run: cargo install worker-build --version 0.10.0 --locked
-      - name: The test needs no network and no shell
+      - name: The test needs no network and writes no file
         run: |
           docker build --file workers/runs/Dockerfile --tag rerun .
           docker run --rm --network none --read-only --entrypoint /bl-004 rerun >/dev/null
-          ! docker run --rm --entrypoint /bin/sh rerun -c true
       - name: A visitor presses the button
         shell: bash
         run: |

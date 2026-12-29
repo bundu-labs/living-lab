@@ -22,8 +22,8 @@ npx wrangler@4.177.0 dev -c wrangler.jsonc -c ../runs/wrangler.jsonc # with reru
 ## Reruns: what keeps them safe and cheap
 
 - A request names one of the open tests (`runs/src/tests_open.rs`). It carries no code or input.
-- Each run gets a new sandbox: its own small virtual machine, with no internet, no shell and no
-  secret. It is destroyed after the run, and stops by itself after 90 seconds if that fails.
+- Each run gets a new sandbox: its own small virtual machine, with no internet and no secret.
+  It is destroyed after the run, and stops by itself after 90 seconds if that fails.
 - At most 100 runs a day (`RUNS_A_DAY`, where 0 closes them), three at once, and three a minute for
   one visitor. The visitor's address is used for that limit alone. It is never stored.
 - The last 500 runs keep their page. `GET /totals` counts all runs and how many matched.
