@@ -23,5 +23,4 @@ expect_used = "deny"
 
 [profile.release]
 lto = true
-strip = true
 opt-level = "s"
