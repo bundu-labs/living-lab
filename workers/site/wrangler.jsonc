@@ -1,0 +1,22 @@
+// lab.bundu.org in Rust on Cloudflare Workers (issue #50).
+//
+// DARK. No route, no custom domain, no workers.dev address: deploying this moves nothing. The
+// domain is attached by hand when the owner switches the site over.
+//
+// The name is not `living-lab`: that is the older Astro Worker (site/wrangler.jsonc), which is kept
+// as the way back and must not be overwritten.
+{
+  "name": "living-lab-site",
+  "main": "build/index.js",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "worker-build --release -- --locked" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    // Addresses can carry sign-in codes, so records keep none of their query.
+    "redact_query_string": true,
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 },
+    "issues": { "enabled": true },
+  },
+}
