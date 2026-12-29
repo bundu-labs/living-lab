@@ -1,6 +1,5 @@
 # BL-003 and BL-004: run each experiment against its pinned implementation and keep
-# the record it prints. A finding is a result, not a failed build: a job fails only
-# when the experiment could not run.
+# the record even for negative findings. PR qualification follows upload.
 name: Experiments
 
 on:
@@ -41,6 +40,7 @@ jobs:
       - name: Run it
         working-directory: experiments/${{ matrix.id }}
         run: |
+          set -o pipefail
           mkdir -p "$RUNNER_TEMP/record"
           cargo run --locked --release | tee "$RUNNER_TEMP/record/$ID.json"
           {
@@ -52,6 +52,18 @@ jobs:
         with:
           name: record-${{ matrix.id }}
           path: ${{ runner.temp }}/record
+      - name: Require the BL-004 PQ baseline for promotion
+        if: github.event_name == 'pull_request' && matrix.id == 'BL-004'
+        run: |
+          jq -e '
+            .experiment == "BL-004" and .every_check_held == true and
+            ([.checks[].check] | sort) == (["round trips", "single-bit damage",
+              "truncation", "rearranged files", "downgrade",
+              "recipient rotation and historical access"] | sort) and
+            all(.checks[]; .cases > 0 and .held == .cases and .broke == 0) and
+            any(.checks[]; .check == "downgrade" and .cases >= 7) and
+            any(.checks[]; .check == "recipient rotation and historical access" and .cases >= 30)
+          ' "$RUNNER_TEMP/record/BL-004.json"
 
   bl-004-vectors:
     name: experiment / BL-004 published vectors and Go age
