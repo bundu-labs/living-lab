@@ -6,7 +6,10 @@
   "name": "living-lab-runs",
   "main": "build/index.js",
   "compatibility_date": "2026-12-01",
-  "build": { "command": "worker-build --release -- --locked" },
+  // Wrangler runs this where it was started, not beside this file, so it finds its own way here.
+  "build": {
+    "command": "cd \"$(git rev-parse --show-toplevel)/workers/runs\" && worker-build --release -- --locked",
+  },
   "workers_dev": false,
   "preview_urls": false,
   "vars": {
