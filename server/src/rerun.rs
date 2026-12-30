@@ -74,9 +74,12 @@ pub fn finished(record: &str) -> Option<String> {
         );
     }
     let seconds = run["wall_ms"].as_u64().unwrap_or_default().div_ceil(1000);
+    let exit_status = run["exit_code"]
+        .as_i64()
+        .map_or_else(|| "Not available".into(), |code| code.to_string());
     let _ = write!(
         body,
-        "</tbody></table><p>Times are not compared, because they change with the machine.</p><h2>What ran</h2><dl><dt>Test</dt><dd><a href=\"/experiments/{0}\">{1}</a></dd><dt>Compared with</dt><dd><a href=\"/experiments/{0}#{2}\">{3}</a></dd><dt>Code under test</dt><dd>{4} at <code>{5}</code></dd><dt>Laboratory code</dt><dd><code>{6}</code></dd><dt>Started</dt><dd>{7}</dd><dt>Took</dt><dd>{seconds} seconds, starting the machine included</dd></dl>",
+        "</tbody></table><p>Times are not compared, because they change with the machine.</p><h2>What ran</h2><dl><dt>Test</dt><dd><a href=\"/experiments/{0}\">{1}</a></dd><dt>Compared with</dt><dd><a href=\"/experiments/{0}#{2}\">{3}</a></dd><dt>Code under test</dt><dd>{4} at <code>{5}</code></dd><dt>Laboratory code</dt><dd><code>{6}</code></dd><dt>Started</dt><dd>{7}</dd><dt>Took</dt><dd>{seconds} seconds, starting the machine included</dd><dt>Exit status</dt><dd>{exit_status}</dd></dl>",
         url(&id),
         escape(experiment),
         url(field(&run, "published_run")),
@@ -178,6 +181,18 @@ mod tests {
         assert!(html.contains("<td>none</td><td>1 of 1</td>"));
         assert!(html.contains("differs from the published result"));
         assert!(!html.contains("matches the published result"));
+    }
+
+    #[test]
+    fn a_failed_or_missing_exit_is_visible_beside_the_result() {
+        let mut run = record("differs");
+        run["exit_code"] = 1.into();
+        let html = finished(&run.to_string()).expect("a run's page");
+        assert!(html.contains("<dt>Exit status</dt><dd>1</dd>"));
+        run["verdict"] = "no-result".into();
+        run["exit_code"] = Value::Null;
+        let html = finished(&run.to_string()).expect("a run's page");
+        assert!(html.contains("<dt>Exit status</dt><dd>Not available</dd>"));
     }
 
     #[test]

@@ -110,7 +110,8 @@ mod entry {
                 Outcome::failed("The sandbox did not start, or stopped before the test finished.")
             }
         };
-        let (verdict, rows) = compare::compare(test.published_output, &outcome.stdout);
+        let (verdict, rows) =
+            compare::compare(test.published_output, &outcome.stdout, outcome.exit_code);
         let run = serde_json::to_string(&Run {
             id: id.clone(),
             experiment: test.experiment.into(),
