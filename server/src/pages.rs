@@ -1,6 +1,6 @@
 //! The pages of the laboratory, each rendered to a whole HTML document in Mzizi's docs shell
 //! (through `bundu-site`), and the research record they publish. No web framework here: the
-//! native server serves what these functions return.
+//! native server and the Cloudflare Worker serve what these functions return.
 //!
 //! Every value read from the register or a result is escaped before it goes into a page.
 
@@ -233,14 +233,29 @@ pub fn experiments(native: bool) -> String {
     )
 }
 
-/// The result of a native run of BL-001 on this server.
+/// Where a run of BL-001 happened, which decides what the page may say about it.
+pub enum Host {
+    /// The native server, which can time it.
+    Native {
+        /// How long the run took.
+        elapsed_ms: u128,
+    },
+    /// A Cloudflare Worker. Its clock stands still while code runs, so there is no time to show.
+    Worker,
+}
+
+/// The result of a run of BL-001 on this host.
 #[must_use]
-pub fn observed(outcome: &str, elapsed_ms: u128) -> String {
+pub fn observed(outcome: &str, host: &Host) -> String {
+    let (elapsed, kind) = match host {
+        Host::Native { elapsed_ms } => (format!("<p>Elapsed: {elapsed_ms} ms</p>"), "Native"),
+        Host::Worker => (String::new(), "WebAssembly"),
+    };
     page(
         "/experiments/bl-001/run",
         "Observed result",
         &format!(
-            "<h1>Observed result</h1><p>{}</p><p>Elapsed: {elapsed_ms} ms</p><p>Native synthetic run; not a published research result or browser test.</p><p><a href=\"/experiments\">Run again</a></p>",
+            "<h1>Observed result</h1><p>{}</p>{elapsed}<p>{kind} synthetic run; not a published research result or browser test.</p><p><a href=\"/experiments\">Run again</a></p>",
             escape(outcome)
         ),
     )
@@ -423,7 +438,12 @@ mod tests {
         let mut pages = all(true);
         pages.push(("/experiments (static)".into(), experiments(false)));
         pages.push(("/404".into(), not_found()));
-        pages.push(("/experiments/bl-001/run".into(), observed("Positive", 3)));
+        for host in [Host::Native { elapsed_ms: 3 }, Host::Worker] {
+            pages.push((
+                "/experiments/bl-001/run".into(),
+                observed("Positive", &host),
+            ));
+        }
         for (path, html) in pages {
             let problems = bundu_site::audit::audit(&html);
             assert!(problems.is_empty(), "{path}: {problems:#?}");

@@ -1,0 +1,26 @@
+[package]
+name = "living-lab-site"
+description = "lab.bundu.org as a Cloudflare Worker (workers-rs): the pages of living-lab-server, unchanged"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "Apache-2.0"
+publish = false
+
+# Its own workspace and lock file, like server/: it builds for wasm32-unknown-unknown only.
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+living-lab-server = { path = "../../server" }
+worker = "0.10"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+
+[profile.release]
+lto = true
+opt-level = "s"

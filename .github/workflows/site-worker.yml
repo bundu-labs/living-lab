@@ -1,0 +1,54 @@
+name: Site Worker
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: '0'
+
+jobs:
+  parity:
+    name: site-worker / parity
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: rustup show active-toolchain && rustup target add wasm32-unknown-unknown
+      - name: Format and lints
+        run: |
+          cargo fmt --check --manifest-path workers/site/Cargo.toml
+          cargo clippy --locked --target wasm32-unknown-unknown --manifest-path workers/site/Cargo.toml -- -D warnings
+      - run: cargo install worker-build --version 0.10.0 --locked
+      - name: Build the Worker as a deployment would, without deploying
+        working-directory: workers/site
+        run: npx --yes wrangler@4.177.0 deploy --dry-run
+      - name: Build the native server
+        run: cargo build --locked --manifest-path server/Cargo.toml --bin living-lab-server
+      - name: The Worker answers every address as the native server does
+        shell: bash
+        run: |
+          LISTEN_ADDR=127.0.0.1:8080 server/target/debug/living-lab-server >/tmp/native.log 2>&1 &
+          (cd workers/site && npx wrangler@4.177.0 dev --port 8787 >/tmp/worker.log 2>&1) &
+          for origin in http://127.0.0.1:8080 http://127.0.0.1:8787; do
+            for attempt in {1..60}; do
+              curl -fsS --max-time 2 "$origin/healthz" >/dev/null 2>&1 && break
+              if [[ "$attempt" == 60 ]]; then cat /tmp/native.log /tmp/worker.log; exit 1; fi
+              sleep 2
+            done
+          done
+          python3 server/check-public.py http://127.0.0.1:8787
+          python3 workers/site/check-parity.py http://127.0.0.1:8080 http://127.0.0.1:8787
+      - name: What the Worker logged
+        if: failure()
+        run: cat /tmp/worker.log
