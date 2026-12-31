@@ -36,10 +36,16 @@ def main():
     assert "<h2>Errors</h2>" not in body, "the test printed an error"
     print(f"BL-004 ran in a sandbox and matched: {page}")
 
-    # The visitor's own limit: three starts a minute.
-    answers = [ask(origin, PAGE + "/rerun", "POST") for _ in range(3)]
-    assert answers[-1][0] == 429 and "Please wait a minute" in answers[-1][2], answers[-1][:2]
-    print("The fourth start within a minute is refused, with a page that says why")
+    # The visitor's own limit: three starts in a clock minute. The minute can turn over between two
+    # starts, so a refusal comes at the fourth start or, at the latest, at the seventh.
+    for start in range(2, 8):
+        status, _, body = ask(origin, PAGE + "/rerun", "POST")
+        if status == 429:
+            break
+        assert status == 303, (status, body[-2000:])
+    assert status == 429 and start >= 4, f"start {start} was answered with {status}"
+    assert "Please wait a minute" in body, body[-2000:]
+    print(f"Start {start} is refused, with a page that says why")
 
 
 if __name__ == "__main__":
