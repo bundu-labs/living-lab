@@ -10,8 +10,9 @@ const HTML: &str = "text/html; charset=utf-8";
 const JSON: &str = "application/json";
 const TEXT: &str = "text/plain; charset=utf-8";
 
-/// Sent with every answer: the list standards.bundu.org sends, with one difference. Forms may post
-/// to this site, because it has one.
+/// Sent with every answer: the list standards.bundu.org sends, with two differences. Forms may post
+/// to this site, because it has one. And Cloudflare's cookieless visitor count, which it adds to
+/// every bundu.org page, may load and report back to this site, so the counts do not stop here.
 const SECURITY: &[(&str, &str)] = &[
     ("x-content-type-options", "nosniff"),
     ("referrer-policy", "no-referrer"),
@@ -24,7 +25,7 @@ const SECURITY: &[(&str, &str)] = &[
     ),
     (
         "content-security-policy",
-        "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+        "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
     ),
 ];
 
