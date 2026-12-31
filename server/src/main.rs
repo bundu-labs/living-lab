@@ -8,59 +8,19 @@ use axum::{
     response::{Html, IntoResponse, Response},
     routing::{get, post},
 };
-use gsp_sync::{Change, Config, Replica};
-use living_lab_server::{assets, pages};
+use living_lab_server::{assets, bl001, pages};
 
-fn run() -> Result<bool, String> {
-    let mut a = Replica::create([1; 32], [2; 32], [3; 24], Config::default())
-        .map_err(|e| format!("{e:?}"))?;
-    let mut b = Replica::create([1; 32], [4; 32], [5; 24], Config::default())
-        .map_err(|e| format!("{e:?}"))?;
-    let mut relay = Vec::<Vec<u8>>::new();
-    fn exchange(r: &mut Replica, relay: &mut Vec<Vec<u8>>) {
-        let items: Vec<_> = r.outbox_peek(128).into_iter().map(<[u8]>::to_vec).collect();
-        let n = items.len();
-        relay.extend(items);
-        r.outbox_ack(n);
-    }
-    fn pull(r: &mut Replica, relay: &[Vec<u8>]) {
-        for (i, item) in relay.iter().enumerate() {
-            let seq = i as u64 + 1;
-            if seq > r.cursor() {
-                r.ingest(item, seq, 1000);
-            }
-        }
-    }
-    exchange(&mut a, &mut relay);
-    exchange(&mut b, &mut relay);
-    pull(&mut a, &relay);
-    pull(&mut b, &relay);
-    a.local_commit(&[Change::node([10; 16])], 1100, [6; 24])
-        .map_err(|e| format!("{e:?}"))?;
-    b.local_commit(&[Change::node([20; 16])], 1200, [7; 24])
-        .map_err(|e| format!("{e:?}"))?;
-    let isolated = a.node(&[20; 16]).is_none() && b.node(&[10; 16]).is_none();
-    let saved = b.to_bytes().map_err(|e| format!("{e:?}"))?;
-    let mut b = Replica::from_bytes(&saved, Config::default()).map_err(|e| format!("{e:?}"))?;
-    exchange(&mut a, &mut relay);
-    exchange(&mut b, &mut relay);
-    pull(&mut a, &relay);
-    pull(&mut b, &relay);
-    Ok(isolated
-        && a.nodes().len() == 2
-        && b.nodes().len() == 2
-        && a.snapshot() == b.snapshot()
-        && !a.forked()
-        && !b.forked())
-}
 async fn execute() -> Html<String> {
     let started = std::time::Instant::now();
-    let outcome = match tokio::task::spawn_blocking(run).await {
-        Ok(Ok(true)) => "Positive — replicas converged",
-        Ok(Ok(false)) => "Negative — convergence checks failed",
-        _ => "Inconclusive — execution error",
-    };
-    Html(pages::observed(outcome, started.elapsed().as_millis()))
+    let ran = tokio::task::spawn_blocking(bl001::run)
+        .await
+        .unwrap_or_else(|e| Err(e.to_string()));
+    Html(pages::observed(
+        bl001::outcome(&ran),
+        &pages::Host::Native {
+            elapsed_ms: started.elapsed().as_millis(),
+        },
+    ))
 }
 fn not_found() -> Response {
     (StatusCode::NOT_FOUND, Html(pages::not_found())).into_response()
@@ -173,12 +133,4 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     eprintln!("Living Laboratory listening on {}", listener.local_addr()?);
     axum::serve(listener, app).await?;
     Ok(())
-}
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn pinned_native_replicas_converge_after_restart() {
-        assert!(super::run().expect("execute the synthetic GSP scenario"));
-    }
 }
