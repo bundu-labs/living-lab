@@ -34,13 +34,13 @@ a minute.
 
 ## Going live
 
-Nothing here deploys itself, and no route is configured. The owner attaches the domain by hand.
-Deploy `runs/` first, because `site/` is bound to it:
+A merge to `main` does not change the site. A minor or major release does: run the workflow
+**Go live**, or publish a release whose tag ends in `.0`. It moves the branch `live` to that release,
+and Cloudflare builds `live` into the Workers `living-lab-site` and `living-lab-runs`.
 
-```bash
-cd workers/runs && npx wrangler@4.177.0 deploy --var LAB_REVISION:$(git rev-parse HEAD)
-cd ../site && npx wrangler@4.177.0 deploy
-```
+`site/` is bound to `runs/`, so `living-lab-runs` has to exist before `living-lab-site` is deployed
+with that binding. This matters only once, or if `living-lab-runs` is ever deleted.
 
-Then run `site/check-parity.py` against the new site before the domain moves. The way back is to
-point the domain at the host that served it before.
+The domain is attached in Cloudflare by hand, so it is not in `wrangler.jsonc`. Before the domain
+moves for the first time, run `check-parity.py` against the deployed Worker (it takes `https://`
+addresses too). The way back is to point the domain at the host that served it before.

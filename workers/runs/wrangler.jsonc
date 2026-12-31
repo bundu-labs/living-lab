@@ -15,7 +15,8 @@
   "vars": {
     // The cap on cost: a run ends within 90 seconds. 0 closes the runs.
     "RUNS_A_DAY": "100",
-    // The commit the image is built from. Set on deploy: --var LAB_REVISION:$(git rev-parse HEAD)
+    // The commit the image is built from. Cloudflare's build sets it when it deploys:
+    // --var LAB_REVISION:$WORKERS_CI_COMMIT_SHA
     "LAB_REVISION": "unreleased",
   },
   "ratelimits": [

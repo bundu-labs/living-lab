@@ -2,7 +2,7 @@
 import json
 import re
 import sys
-from http.client import HTTPConnection
+from http.client import HTTPConnection, HTTPSConnection
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -12,7 +12,9 @@ STRICT = ["content-security-policy", "strict-transport-security", "x-content-typ
 
 
 def ask(origin, path, method="GET"):
-    connection = HTTPConnection(urlsplit(origin).netloc, timeout=30)
+    to = urlsplit(origin)
+    connect = HTTPSConnection if to.scheme == "https" else HTTPConnection
+    connection = connect(to.netloc, timeout=30)
     connection.request(method, path)
     response = connection.getresponse()
     body = response.read()
