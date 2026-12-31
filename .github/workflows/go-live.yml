@@ -1,0 +1,57 @@
+# What goes live, and when (org rule, 2026-12-26).
+#
+# - A merge to main is tagged as the next PATCH by itself (release.yml). It does not go live.
+# - A MINOR or a MAJOR is made by hand, and only that goes live. Run this workflow and pick one, or
+#   publish a GitHub release whose new tag ends in .0, such as v0.5.0.
+# - An urgent fix goes live the same way: make a minor.
+#
+# Going live moves the branch `live` to the release. Cloudflare builds that branch, and no other,
+# into the Worker `living-lab-site`, so no Cloudflare key is kept on GitHub. The branch only moves
+# forward: an older release can never replace a newer one by mistake.
+name: Go live
+
+on:
+  push:
+    tags: ['v[0-9]*.[0-9]*.0']
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: What to release from main and put live.
+        required: true
+        type: choice
+        options: [minor, major]
+        default: minor
+
+permissions:
+  contents: read
+
+concurrency:
+  group: go-live
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      pull-requests: read
+    uses: nyuchi/.github/.github/workflows/reusable-trunk-release.yml@2aa306a81eb78a689ea816d1f99540a784facbb4  # v0.60.1
+    with:
+      bump: ${{ inputs.bump }}
+
+  live:
+    name: Move the live branch to the release
+    needs: release
+    if: ${{ !cancelled() && (github.event_name == 'push' || needs.release.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Only a release of main goes live
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - name: Move live forward
+        run: git push origin "$GITHUB_SHA:refs/heads/live"
