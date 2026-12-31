@@ -1,7 +1,7 @@
 // lab.bundu.org in Rust on Cloudflare Workers (issue #50).
 //
-// DARK. No route, no custom domain, no workers.dev address: deploying this moves nothing. The
-// domain is attached by hand when the owner switches the site over.
+// LIVE. A route in Cloudflare, made by hand, sends lab.bundu.org here. It is not in this file. A
+// minor or major release deploys this Worker (workers/README.md).
 //
 // The name is not `living-lab`: that is the older Astro Worker (site/wrangler.jsonc), which is kept
 // as the way back and must not be overwritten.
@@ -13,6 +13,8 @@
   "build": {
     "command": "cd \"$(git rev-parse --show-toplevel)/workers/site\" && worker-build --release -- --locked",
   },
+  // The private Worker that runs a published test again for a visitor (workers/runs).
+  "services": [{ "binding": "RUNS", "service": "living-lab-runs" }],
   "workers_dev": false,
   "preview_urls": false,
   "observability": {

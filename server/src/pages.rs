@@ -79,11 +79,11 @@ pub fn index_json() -> String {
     json!({"schema": SCHEMA_PATH, "results": files}).to_string()
 }
 
-fn field<'a>(value: &'a Value, key: &str) -> &'a str {
+pub(crate) fn field<'a>(value: &'a Value, key: &str) -> &'a str {
     value[key].as_str().unwrap_or_default()
 }
 
-fn escape(value: &str) -> String {
+pub(crate) fn escape(value: &str) -> String {
     value
         .replace('&', "&amp;")
         .replace('<', "&lt;")
@@ -92,7 +92,7 @@ fn escape(value: &str) -> String {
         .replace('\'', "&#39;")
 }
 
-fn url(value: &str) -> String {
+pub(crate) fn url(value: &str) -> String {
     escape(value)
 }
 
@@ -274,13 +274,19 @@ pub fn not_found() -> String {
 /// An experiment's page, by its lower-case id: the register entry, then every result.
 #[must_use]
 pub fn experiment(id: &str) -> Option<String> {
+    experiment_with(id, "")
+}
+
+/// [`experiment`], with `offer` (HTML from [`crate::rerun::offer`]) above the results.
+#[must_use]
+pub fn experiment_with(id: &str, offer: &str) -> Option<String> {
     let item = register()
         .iter()
         .find(|it| field(it, "id").to_ascii_lowercase() == id)?;
     let id = field(item, "id");
     let title = format!("{id}: {}", field(item, "title"));
     let mut body = format!(
-        "<h1>{}</h1><p>{}</p><p>Status: {}. {}</p><p><a href=\"{REPO}/issues/{}\">Tracking issue</a></p><h2>Results</h2>",
+        "<h1>{}</h1><p>{}</p><p>Status: {}. {}</p><p><a href=\"{REPO}/issues/{}\">Tracking issue</a></p>{offer}<h2>Results</h2>",
         escape(&title),
         escape(field(item, "summary")),
         escape(phase_label(field(item, "phase"))),

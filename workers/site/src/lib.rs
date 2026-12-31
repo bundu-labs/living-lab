@@ -1,10 +1,16 @@
 //! lab.bundu.org as a Cloudflare Worker: the same pages, results and files the native server in
 //! `server/` serves, rendered by the same Rust (`living_lab_server`), with no container.
 //!
+//! It adds one thing: visitors can run a published test again (`rerun`). The run happens in the
+//! private Worker `workers/runs`, which this one reaches through the service binding `RUNS`.
+//!
 //! CI runs both and compares every address byte for byte (`workers/site/check-parity.py`).
 
-use living_lab_server::{assets, bl001, pages};
-use worker::{Context, Env, Headers, Method, Request, Response, Result, event};
+use living_lab_server::{assets, bl001, pages, rerun};
+use worker::{
+    Context, Env, Fetcher, Headers, Method, Request, RequestInit, Response, Result, console_error,
+    event,
+};
 
 const HTML: &str = "text/html; charset=utf-8";
 const JSON: &str = "application/json";
@@ -110,29 +116,103 @@ fn read(path: &str) -> Reply {
             } else if let Some((kind, bytes)) = assets::find(path) {
                 Reply::new(200, kind, bytes).with("cache-control", "public, max-age=86400")
             } else {
-                path.strip_prefix("/experiments/")
-                    .and_then(pages::experiment)
-                    .map_or_else(not_found, html)
+                not_found()
             }
         }
     }
 }
 
+/// An experiment's page with the offer to run its test again.
+fn experiment(path: &str) -> Option<Reply> {
+    let id = path.strip_prefix("/experiments/")?;
+    pages::experiment_with(id, &rerun::offer(id)).map(html)
+}
+
+/// Asks the private runs Worker.
+async fn ask(runs: &Fetcher, method: Method, path: &str, visitor: &str) -> Result<(u16, String)> {
+    let headers = Headers::new();
+    headers.set("x-visitor", visitor)?;
+    let mut init = RequestInit::new();
+    init.with_method(method).with_headers(headers);
+    let mut answer = runs
+        .fetch(format!("https://runs{path}"), Some(init))
+        .await?;
+    Ok((answer.status_code(), answer.text().await?))
+}
+
+/// Runs an open test for a visitor, then sends them to the page of their run.
+async fn start(id: &str, req: &Request, env: &Env) -> Result<Reply> {
+    // Another site's page must not spend the laboratory's runs through its visitors.
+    if let Some(from) = req.headers().get("sec-fetch-site")?
+        && from != "same-origin"
+    {
+        return Ok(Reply::new(
+            403,
+            TEXT,
+            "Start a run from the experiment's own page",
+        ));
+    }
+    let visitor = req.headers().get("cf-connecting-ip")?.unwrap_or_default();
+    let asked = async {
+        let runs = env.service("RUNS")?;
+        ask(&runs, Method::Post, &format!("/runs/{id}"), &visitor).await
+    };
+    let (status, body) = asked.await.unwrap_or_else(|error| {
+        console_error!("rerun {id}: {error}");
+        (500, String::new())
+    });
+    let run = serde_json::from_str::<serde_json::Value>(&body).unwrap_or_default();
+    Ok(match (status, run["id"].as_str(), run.as_str()) {
+        (200, Some(run), _) => Reply::new(303, TEXT, "").with("location", format!("/runs/{run}")),
+        (429, _, Some(why)) => Reply::new(429, HTML, rerun::refused(id, why)),
+        _ => Reply::new(502, HTML, rerun::refused(id, "")),
+    })
+}
+
+/// The page of a finished run.
+async fn finished(id: &str, env: &Env) -> Result<Reply> {
+    if id.is_empty() || !id.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return Ok(not_found());
+    }
+    let (status, record) = ask(
+        &env.service("RUNS")?,
+        Method::Get,
+        &format!("/runs/{id}"),
+        "",
+    )
+    .await?;
+    Ok(match rerun::finished(&record) {
+        Some(page) if status == 200 => html(page).with("x-robots-tag", "noindex"),
+        _ => not_found(),
+    })
+}
+
 #[event(fetch)]
-async fn fetch(req: Request, _env: Env, _ctx: Context) -> Result<Response> {
+async fn fetch(req: Request, env: Env, _ctx: Context) -> Result<Response> {
     let url = req.url()?;
     let path = url.path();
     let reply = if let Some(to) = without_slash(path, url.query()) {
         Reply::new(301, TEXT, "").with("location", to)
     } else {
-        match (req.method(), path) {
-            (Method::Get | Method::Head, _) => read(path),
-            (Method::Post, "/experiments/bl-001/run") => html(pages::observed(
+        match req.method() {
+            Method::Get | Method::Head => match path.strip_prefix("/runs/") {
+                Some(id) => finished(id, &env).await?,
+                None => experiment(path).unwrap_or_else(|| read(path)),
+            },
+            Method::Post if path == "/experiments/bl-001/run" => html(pages::observed(
                 bl001::outcome(&bl001::run()),
                 &pages::Host::Worker,
             )),
+            Method::Post if let Some(id) = open_test(path) => start(id, &req, &env).await?,
             _ => Reply::new(405, TEXT, "Method not allowed").with("allow", "GET, HEAD"),
         }
     };
     reply.into_response()
+}
+
+/// The experiment a rerun address names, when its test is open to visitors.
+fn open_test(path: &str) -> Option<&str> {
+    path.strip_prefix("/experiments/")?
+        .strip_suffix("/rerun")
+        .filter(|id| rerun::OPEN.contains(id))
 }
