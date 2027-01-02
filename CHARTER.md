@@ -1,7 +1,7 @@
 # Living Laboratory charter
 
-**Building for a world beyond Web3**, grounded in Ubuntu: _I am because we
-are_.
+**Building infrastructure where your data stays yours**, grounded in Ubuntu:
+_I am because we are_.
 
 The Bundu Living Laboratory is the Bundu Foundation's open research
 laboratory. It exists to test, in public, whether the technologies the Bundu

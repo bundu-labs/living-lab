@@ -165,7 +165,7 @@ pub fn page(path: &str, title: &str, body: &str) -> String {
             page_json: None,
         },
         "",
-        "Building for a world beyond Web3. Synthetic data only.",
+        "Building infrastructure where your data stays yours. Synthetic data only.",
         body,
     )
 }

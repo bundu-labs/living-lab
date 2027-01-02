@@ -1,6 +1,6 @@
 # Bundu Living Laboratory
 
-**Building for a world beyond Web3.**
+**Building infrastructure where your data stays yours.**
 
 Public reproducible research grounded in Ubuntu. Publish positive, negative and inconclusive results using synthetic data and pinned implementations.
 
